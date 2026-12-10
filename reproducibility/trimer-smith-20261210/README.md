@@ -24,8 +24,14 @@ Let M = Λ²⁴ / rowspace(S) and 𝔪 = (3, x−1, y−1, z−1).
    (1, 1, 1) also when 3 divides L.
 
 For the catalogue matrix D₂(L) built directly from the lattice this needs that its integer row space equals that of the
-periodised symbol; that holds once the box is large enough for hexads not to wrap (not re-proved here; checked directly
-for L = 4 and L = 5, see below).
+periodised symbol. That is checked hexad by hexad for L = 4, 5, 6 (see below) and expected for all larger boxes, where
+hexads cannot wrap; L ≤ 3 is excluded.
+
+What the ℤ/3 is: the two columns of Q are the site-incidence of the triangle types on the two sublattices. So, over Λ, a
+finite integer combination of triangles is a combination of pair moves exactly when it covers every site with net weight
+zero, and ℤ/3 is "sites on A minus sites on B, modulo 3". On the torus the three torsion classes are detected by the
+three winding functionals (one per direction); a torsion class is a chain of triangles carrying one site once around the
+box.
 
 ## What the scripts check
 
@@ -41,6 +47,10 @@ L = 5 and the periodised control for L ≥ 7 take longer (tens of minutes).
 | A power of 3 in the minor ideal | `python3 code/minoren.py P.pkl rows.pkl` then `python3 code/ganzzahl.py rows.pkl 6 14 ganz.pkl` | 1 = Σ cᵢ gᵢ over ℚ with common denominator 27 |
 | Control: periodised P | `python3 code/smith3.py P.pkl 1,2,3,4,5,6 2,5,7` | rank 3L³ and exponents [1, 1, 1] for every L (also run for L = 7, 8, 9; L = 9 takes about 25 minutes) |
 | Control: catalogue from the lattice definitions | `python3 code/katalog_kontrolle.py 4,5 2` | L = 4: 1405 unit factors and 3 factors of valuation 1 at the prime 3, rank mod 2 = 1408; L = 5: 2747 and 3, rank mod 2 = 2750 |
+| Q is the site incidence | `python3 code/platzsymbole.py data/symbol_S.json` | 24 triangle types re-enumerated from the lattice; S·m_A = S·m_B = 0 in all 90 rows; q₁ = m_A, q₂ = yz·m_B − m_A |
+| Windings and the torsion | `python3 code/windungen.py 4,5,6` | the three winding functionals are conserved modulo 3 and, together with site functions and the constant, span the whole mod-3 kernel (dimension N + 3) for L = 4, 5, 6 |
+| Catalogue versus periodised symbol | `python3 code/bruecke.py data/symbol_S.json 3,4,5,6` | identical hexads and decomposition sets for L = 4, 5, 6 (4992, 9750, 16848 hexads); L = 3 has 108 wrapping hexads only in the catalogue |
+| Rank 6 by a second implementation | `python3 code/rang6_kontrolle.py P.pkl` | 6 |
 | Second route to "3 is the only prime" | `python3 code/ideal27_kontrolle.py data/symbol_S.json 11 150` | 972 = 2²·3⁵ in the ideal; unit ideal mod 2, not mod 3 |
 
 Why these inputs give the claim: PQ = 0 and I₂(Q) = 𝔪 give a surjection M → J with Λ²/J ≅ ℤ/3. Away from 𝔪 the minor
@@ -54,12 +64,18 @@ quotient ring gives the torsion.
 - One author role; no independent reading yet. The earlier, simpler guess (torsion as a direct summand) was refuted by
   the rank in the second step (it would have required rank 12).
 - All scripts share the same definitions of triangles and hexads; no computation tests the definitions.
-- The matrix Q is consistent with the site-incidence of triangle types on the two sublattices (values (2,1) and (1,2)
-  up to a change of basis); this identification was not checked against the lattice definition.
+- For box sides not divisible by 3, independence of the windings from the site functions is computed for L = 4 and 5
+  only, not proved in general.
 - The mod-5 rank of the L = 5 catalogue did not finish within the time limit and is not reported.
 - Kinematics only: nothing here says which phase a quantum trimer model on this lattice is in.
 
 Related literature found on 10 December 2026 (abstracts and selected passages read, not reviewed in depth):
 arXiv:2610.40596 (algebraic theory of abelian fractons: torsion modules over Laurent rings) and arXiv:2611.15845
-(height field modulo 3 and Potts order on lattices including a BCC parent lattice). A relation between the ℤ/3 found here
-and that height field is a conjecture, not a result.
+(height field modulo 3 and Potts order on lattices including a BCC parent lattice). Comparison with the second paper (reading only, 10 December): not the same structure. There the windings are
+integers (an integer height field, sectors labelled by ℤ³) and the 3 enters through the colouring "height modulo 3";
+here no integer winding exists and the windings are genuinely ℤ/3-valued. The shared features are the lattice, one
+winding per direction, and invariance under local moves.
+
+Update of 10 December, late evening: site-incidence identification, windings, the L = 4 catalogue link and a
+self-review of the proof were added (one step of the argument was made explicit; no error found). Still one author
+role, still no independent reading.

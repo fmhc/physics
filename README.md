@@ -261,9 +261,14 @@ raumzentrierten Gitter und sagt nichts über die Phase eines Quantenmodells.
 - **Kontrollen.** Direkte exakte Rechnung am periodisierten Symbol für L = 1 bis 9 und an der aus den
   Gitterdefinitionen aufgebauten Matrix für L = 4 und 5 ergibt dieselben Exponenten. Eine zunächst vermutete einfachere
   Struktur (Torsion als direkter Summand) wurde durch eine Rangrechnung widerlegt.
+- **Deutung (gerechnet am späten Abend des 10. Dezember).** Das ℤ/3 ist die Bilanz „Plätze auf dem einen Untergitter
+  minus Plätze auf dem anderen“ modulo 3: Die Abbildung, die den Kokern einbettet, ist die Zuordnung der Dreiecke zu
+  ihren Plätzen. Die drei Faktoren 3 gehören zu den drei Windungen um den Kasten; für L = 4, 5 und 6 spannen
+  Platzfunktionen, die Konstante und die Windungen den ganzen Kern modulo 3 auf.
 - **Grenzen.** Alle Skripte teilen dieselben Definitionen von Dreiecken und Sechsermotiven. Dass die Matrix aus den
-  Gitterdefinitionen denselben ganzzahligen Zeilenraum hat wie das periodisierte Symbol, ist für große Kästen
-  vorausgesetzt und nur für L = 4 und 5 direkt nachgerechnet. Die Deutung von ℤ/3 als Untergitter-Bilanz modulo 3 ist
-  nicht geprüft.
+  Gitterdefinitionen denselben ganzzahligen Zeilenraum hat wie das periodisierte Symbol, ist für L = 4, 5 und 6 Motiv für
+  Motiv nachgerechnet und für größere Kästen vorausgesetzt. Für Kantenlängen, die 3 nicht teilt, ist die Unabhängigkeit
+  der Windungen nur für L = 4 und 5 gerechnet. Eine Selbstlesung des Beweises fand keinen Fehler; eine unabhängige
+  Gegenlesung steht weiter aus.
 - **Nachrechnen.** Skripte, Daten und die Liste der Prüfschritte:
   [reproducibility/trimer-smith-20261210](reproducibility/trimer-smith-20261210/README.md).
