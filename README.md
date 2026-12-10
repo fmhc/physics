@@ -1,6 +1,6 @@
 # Netz-, Feld- und Kontaktmodelle
 
-Stand: 21. Oktober 2026; Nachträge vom 29. und 31. Oktober 2026; Abschnitt „Stand November 2026“ vom 13. November 2026, Nachtrag vom 15. November 2026.
+Stand: 21. Oktober 2026; Nachträge vom 29. und 31. Oktober 2026; Abschnitt „Stand November 2026“ vom 13. November 2026, Nachtrag vom 15. November 2026, Nachtrag vom 10. Dezember 2026.
 
 Der folgende Einstieg beschreibt den Arbeitsstand vom 21. Oktober. Seit dem 31. Oktober liegt der Schwerpunkt auf dem
 Ziel, aus Punktregeln eine lokale nichtabelsche Eichdynamik und daran Confinement mit thermischer Gegenprobe zu begründen;
@@ -243,3 +243,27 @@ gewählte Modell und die genannten Größen und Annahmen.
 Texte, Abbildungen und eigene Daten: [CC BY 4.0](LICENSE). Code: [Apache-2.0](LICENSE-CODE).
 Hinweise zur Namensnennung stehen in [NOTICE](NOTICE). Ausnahme: Der Q-Ball-Preprint (Fassungen 0.51, 0.52 und 0.53) und sein Begleitarchiv
 stehen für Text, Abbildungen, Daten und Zertifikate unter CC BY 4.0 und für Code unter der MIT-Lizenz.
+
+### Nachtrag 10. Dezember 2026
+
+Exakte Computeralgebra an einem synthetischen Gittermodell: keine Messdaten, nicht begutachtet, KI-erstellt. Dieser
+Nachtrag stammt von einer einzigen KI-Rolle (Claude) und ist, anders als die Nachträge vom 13. und 15. November, **noch
+nicht von einer zweiten Rolle gegengelesen**. Er gilt nur für die Kinematik der Zwei-Trimer-Umlagerungen auf dem
+raumzentrierten Gitter und sagt nichts über die Phase eines Quantenmodells.
+
+- **Ganzzahlige Struktur der Umlagerungs-Relationen (gerechnet, mit Beweisskizze).** Bisher stand hier nur, dass die
+  Relationsmatrix der Zwei-Trimer-Umlagerungen genau drei durch 3 teilbare Smith-Faktoren hat; deren Dreierpotenzen und
+  mögliche andere Primteiler waren offen. Neu: Der Kokern des lokalen Symbols über dem Laurentring ℤ[x^±1, y^±1, z^±1]
+  ist isomorph zu einem Untermodul J von zwei Kopien des Rings, dessen Quotient ℤ/3 mit trivialer Translationswirkung
+  ist. Daraus folgt für jede Kantenlänge L des periodischen Kastens: Die von null verschiedenen Smith-Faktoren sind 1 und
+  genau 3, 3, 3. Es gibt keinen anderen Primteiler, und die Exponenten bleiben 1, auch wenn 3 die Länge L teilt. Die
+  drei Faktoren sind ein Tor-Term: je eine Kopie von ℤ/3 pro Translationsrichtung.
+- **Kontrollen.** Direkte exakte Rechnung am periodisierten Symbol für L = 1 bis 9 und an der aus den
+  Gitterdefinitionen aufgebauten Matrix für L = 4 und 5 ergibt dieselben Exponenten. Eine zunächst vermutete einfachere
+  Struktur (Torsion als direkter Summand) wurde durch eine Rangrechnung widerlegt.
+- **Grenzen.** Alle Skripte teilen dieselben Definitionen von Dreiecken und Sechsermotiven. Dass die Matrix aus den
+  Gitterdefinitionen denselben ganzzahligen Zeilenraum hat wie das periodisierte Symbol, ist für große Kästen
+  vorausgesetzt und nur für L = 4 und 5 direkt nachgerechnet. Die Deutung von ℤ/3 als Untergitter-Bilanz modulo 3 ist
+  nicht geprüft.
+- **Nachrechnen.** Skripte, Daten und die Liste der Prüfschritte:
+  [reproducibility/trimer-smith-20261210](reproducibility/trimer-smith-20261210/README.md).
