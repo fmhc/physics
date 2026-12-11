@@ -321,8 +321,8 @@ splits as abelian groups. With $24L^3$ columns and free rank $2L^3$ there are $2
 \end{proof}
 
 \begin{remark}[windings and the torsion; draft]\label{rem:windtors}
-\todo{Draft of 10--11 December 2026; the identification of $U$ follows the second reading, the elements $\delta_a$ below were added afterwards
-and have not been read by a second role.}
+\todo{Draft of 10--11 December 2026; the identification of $U$ follows the second reading. The elements $\delta_a$ were added afterwards and
+read once, by hand, by the same second role (a different AI model) on 11 December 2026.}
 Let $L\ge4$, let $C$ be the cokernel of the integer row module of $D_2(L)$ and $T\cong(\Z/3)^3$ its torsion subgroup
 (Proposition~\ref{prop:smithall}). Then $\ker_{\GF}D_2=\operatorname{Hom}_\Z(C,\GF)$, and since $C/T$ is free there is an exact sequence
 $0\to\operatorname{Hom}(C/T,\GF)\to\operatorname{Hom}(C,\GF)\to\operatorname{Hom}(T,\GF)\to0$.
@@ -336,8 +336,10 @@ $\ker_{\GF}D_2/U\cong\operatorname{Hom}(T,\GF)$ has dimension $3$.
 \emph{The windings are independent modulo $U$ for every $L\ge3$.} For an axis $a$ with $b,c$ the two other axes, let $p_i=2ie_a$,
 $q_i=p_i-e_a+e_b+e_c$, and $\delta_a=\sum_{i=0}^{L-1}\bigl(\{p_i,p_i+2e_b,q_i\}-\{p_i,p_i+2e_b,q_i+2e_a\}\bigr)$; both sets are triangles with
 the same axis bond and two of its four apices. Since $q_i+2e_a=q_{i+1}$, the site contents telescope around the torus: $M\delta_a=0$ and
-$\one^{\mathsf T}\delta_a=0$, so $U$ vanishes on $\delta_a$. All raw coordinates of the triangles involved lie in $[0,2L)$ except the
-$a$-coordinate $-1$ of $q_0$, which contributes $-1\equiv2$; hence $w_{a'}^{\mathsf T}\delta_a\equiv2\,\delta_{aa'}\pmod3$.
+$\one^{\mathsf T}\delta_a=0$, so $U$ vanishes on $\delta_a$. In the lifts based at $p_i$ all raw coordinates lie in $[0,2L)$ except the
+$a$-coordinate $-1$ of $q_0$, which contributes $-1\equiv2$. (The base point does not matter: all coordinate differences within a triangle
+lie in $[-2,2]$ and $2L\ge6>4$, so the compact lift from another corner is a translate of this one by a period, which changes the floor sum by
+a multiple of $3$.) Hence $w_{a'}^{\mathsf T}\delta_a\equiv2\,\delta_{aa'}\pmod3$.
 A direct computation for $L=4,\dots,8$ confirms these values. This extends the second part of Lemma~\ref{lem:ranks} from $L\in3\mathbb N$ to
 all $L\ge3$: $\dim_{\GF}(U+W)=N+3$.
 

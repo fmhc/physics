@@ -24,8 +24,8 @@ Stichpunkte, Entwurfssätze und offene Randnotizen in eckigen Klammern, teils au
 - The parts from November were read internally by a second AI model during drafting; nobody outside the project has
   reviewed them.
 - The new proposition was read once by a second AI model on 11 December 2026. That reading followed the algebra by hand
-  and did **not** rerun the computations; it found one wrong interpretation, corrected in this version. Part of the
-  remark on windings was written after that reading and has not been read by anyone else.
+  and did **not** rerun the computations; it found one wrong interpretation, corrected in this version. The part of the
+  remark on windings written after that reading was read once more by the same model, again by hand.
 - All computations share the same definitions of triangles and hexads. The run archives of the November computations are
   not public; the scripts for the new proposition are in
   [`reproducibility/trimer-smith-20261210`](../../../reproducibility/trimer-smith-20261210/README.md).

@@ -71,7 +71,7 @@ quotient ring gives the torsion.
 ## Limits
 
 - One author role. One reading by a second AI model (11 December), by hand and without rerunning any computation; the
-  winding elements δ_a were added after that reading and have not been read by anyone else. The earlier, simpler guess (torsion as a direct summand) was refuted by
+  winding elements δ_a were added after that reading and were then read once, by hand, by the same model. The earlier, simpler guess (torsion as a direct summand) was refuted by
   the rank in the second step (it would have required rank 12).
 - All scripts share the same definitions of triangles and hexads; no computation tests the definitions.
 - Independence of the windings from the site functions now has an explicit argument for every L (the elements δ_a) and

@@ -289,7 +289,8 @@ Exakte Computeralgebra an einem synthetischen Gittermodell: keine Messdaten, nic
 - **Windungen für jede Kantenlänge.** Für jede Richtung gibt es eine einfache Kette von Dreiecksdifferenzen, auf der alle
   Platzfunktionen und die Konstante verschwinden, die zugehörige Windung aber nicht. Damit sind die drei Windungen für
   jede Kantenlänge unabhängig von den Platzfunktionen (bisher nur, wenn 3 die Länge teilt, sonst für L = 4, 5 gerechnet).
-  Nachgerechnet für L = 4 bis 8. Dieses Argument ist neu und noch von niemandem gegengelesen.
+  Nachgerechnet für L = 4 bis 8. Dieses Argument hat dasselbe zweite Modell einmal von Hand gelesen (trägt, mit einem
+  eingearbeiteten Vermerk).
 - **Paper-Entwurf öffentlich.** Der Arbeitsentwurf 0.3 zum Trimermodell („Triangle trimer coverings of the body-centred
   cubic lattice: local pair moves and their linear conservation laws“, 31 Seiten) liegt jetzt in
   [model-lab/papers/trimer-bcc-v0.3](model-lab/papers/trimer-bcc-v0.3/README.md). Es ist ein Arbeitsentwurf mit offenen
