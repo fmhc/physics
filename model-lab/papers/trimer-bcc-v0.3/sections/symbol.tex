@@ -1,0 +1,383 @@
+
+\subsection*{Kernel dimensions for all sizes via the local symbol (draft)}
+
+\paragraph{The local symbol.}
+Let $\mathcal T$ be the $24$ triangle types (allowed triangles of $\Lambda_\infty$, LAT:12--16, whose lexicographically smallest
+point is $(0,0,0)$ or $(1,1,1)$, in lexicographic order) and let $\mathcal C$ be the cell-translation classes of hexads of
+$\Lambda_\infty$ (six-point sets with $k\ge2$ decompositions into two disjoint allowed triangles, LAT:51--55).
+For each class choose a representative and fix an order $z_0,\dots,z_{k-1}$ of \emph{all} its decompositions; the $k-1$ rows
+$\one_{z_j}-\one_{z_0}$, written as $\sum\pm(\tau,u)$ with type $\tau$ and cell offset $u$, define the geometric local symbol
+$S(t)\in\mathrm{Mat}_{R\times24}(\Z[t_1^{\pm1},t_2^{\pm1},t_3^{\pm1}])$, $R=\sum_{\mathcal C}(k-1)$, entry $\sum\pm t^{u}$.
+For a field $K$ and $L\ge1$ put $R_L=K[t^{\pm1}]/(t_a^L-1)_{a=1,2,3}$ and $D_2^{\mathrm{loc}}(L)=S\colon R_L^{24}\to R_L^{R}$
+(the periodized local module on $\Lambda_L$). Changing representatives multiplies rows by monomials and changing $z_0$ replaces rows by
+integral combinations (Lemma~\ref{lem:rowspace}); neither changes the $\Z[t^{\pm1}]$-row module, hence neither changes kernels or
+Fitting ideals below.
+
+Separately, let $S_Z\in\mathrm{Mat}_{90\times24}(\Z[t^{\pm1}])$ be the explicit integer Laurent matrix on which the computer-assisted
+certificates are stated. $S_Z$ is an object in its own right; it is identified with $S$ only through the input (B) below.
+The site symbols $m_A,m_B\in\Z[t^{\pm1}]^{24}$ ($m_s[\tau]=\sum t^{u'}$ over the vertices of type $\tau$ on sublattice $s$) are defined
+geometrically. Put $I_K(X)=I_{22}(X)\subset K[t^{\pm1}]$ for $X\in\{S,S_Z\}$; for $\zeta\in(\overline K^{\times})^3$,
+$\dim\ker X(\zeta)\le2$ iff $\zeta\notin V(I_K(X))$.
+
+\begin{lemma}[row space of a hexad]\label{lem:rowspace}
+For a hexad with decompositions $z_0,\dots,z_{k-1}$ the span (over $\Z$, hence over every ring) of $\{\one_{z_j}-\one_{z_0}\}_{j\ge1}$
+equals the span of all differences $\one_{z_i}-\one_{z_j}$. In particular it does not depend on the choice or order of $z_0$, and two
+catalogues with the same hexads, the same decomposition sets and the same identification of triangles with columns have the same row space.
+\end{lemma}
+\begin{proof}
+$\one_{z_i}-\one_{z_j}=(\one_{z_i}-\one_{z_0})-(\one_{z_j}-\one_{z_0})$, and conversely each $\one_{z_j}-\one_{z_0}$ is a difference.
+\end{proof}
+
+\begin{lemma}[certificate object; transport]\label{lem:certS}
+Assume (B): $S_Z$ has $90$ rows, and up to order of rows, monomial multiples of rows and the choice of $z_0$ in each class, these rows are
+exactly the rows $\one_{z_j}-\one_{z_0}$, $1\le j<k$, of the $78$ classes of $\mathcal C$, where $\{z_0,\dots,z_{k-1}\}$ is the set of
+\emph{all} decompositions of the class. Then $R=90$, $S$ and $S_Z$ have the same $\Z[t^{\pm1}]$-row module, $I_K(S)=I_K(S_Z)$ for every field
+$K$, and $\ker S=\ker S_Z$ on $R_L^{24}$ for every $L\ge1$ and every $K$.
+\end{lemma}
+\begin{proof}
+Monomials are units and Lemma~\ref{lem:rowspace} holds over $\Z[t^{\pm1}]$, so the row modules agree. The kernel of a matrix on $R_L^{24}$
+depends only on the row module; $I_{22}$ is the Fitting ideal $\mathrm{Fitt}_2$ of $\Z[t^{\pm1}]^{24}$ modulo the row module, which depends
+only on that quotient.
+\end{proof}
+
+\noindent\emph{Inputs.} (C1) $1\in I_\Q(S_Z)$; (C2) $(t_a-1)^9\in I_{\GF}(S_Z)$ for $a=1,2,3$; (E0) $S_Z\,m_A=S_Z\,m_B=0$;
+(E2) $\dim_{\GF}\ker S_Z(1)=5$; (E3$'$) $\dim_{\GF}\ker S_Z$ on $R_3^{24}$ equals $57$; (B) as in Lemma~\ref{lem:certS};
+(E4) the catalogue number $\dim_{\GF}\ker D_2(9)=1461$, which is no longer a hypothesis below and serves only as a control
+(Proposition~\ref{prop:gcm}); (E5) as in Lemma~\ref{lem:E5}. Under (B), Lemma~\ref{lem:certS} transports
+(C1), (C2), (E0), (E2), (E3$'$) from $S_Z$ to $S$. Without (B) they are statements about $S_Z$ only.
+
+\begin{lemma}[filtration bound; analytic]\label{lem:filt}
+Let $X\in\mathrm{Mat}_{R\times24}(\Z[t^{\pm1}])$, $K$ a field, $A$ a finite-dimensional local commutative $\overline K$-algebra with maximal
+ideal $\mathfrak m$ (nilpotent) and $A/\mathfrak m=\overline K$, and let $\mu\in(\overline K^{\times})^3$. Let $t_a=\mu_a+u_a\in A$ with
+$u_a\in\mathfrak m$ (so $t_a$ is a unit). Then
+$\dim_{\overline K}\ker\bigl(X(t)\colon A^{24}\to A^{R}\bigr)\le\dim_{\overline K}A\cdot\dim_{\overline K}\ker X(\mu)$.
+\end{lemma}
+\begin{proof}
+Every entry of $X(t)-X(\mu)$ is a Laurent polynomial in the $t_a$ that vanishes at $t=\mu$, hence lies in $\mathfrak m$.
+Filter $A^{24}$ by $F_i=\mathfrak m^iA^{24}$ ($F_N=0$ for $N$ with $\mathfrak m^N=0$) and $A^{R}$ likewise. $X(t)$ is $A$-linear,
+so $X(t)F_i\subseteq F_i$, and $(X(t)-X(\mu))F_i\subseteq F_{i+1}$. Hence the map induced on $F_i/F_{i+1}\cong
+(\mathfrak m^i/\mathfrak m^{i+1})^{24}$ is $X(\mu)\otimes\mathrm{id}_{\mathfrak m^i/\mathfrak m^{i+1}}$, whose kernel has dimension
+$\dim(\mathfrak m^i/\mathfrak m^{i+1})\cdot\dim\ker X(\mu)$. Put $N_i=\ker X(t)\cap F_i$. The map $N_i\to F_i/F_{i+1}$ has kernel
+$N_{i+1}$, and its image lies in $\ker(X(\mu)\otimes\mathrm{id})$, because $x\in N_i$ gives
+$(X(\mu)\otimes\mathrm{id})(x\bmod F_{i+1})=X(t)x\bmod F_{i+1}=0$. Therefore
+$\dim\ker X(t)=\sum_i\dim N_i/N_{i+1}\le\sum_i\dim(\mathfrak m^i/\mathfrak m^{i+1})\cdot\dim\ker X(\mu)=\dim A\cdot\dim\ker X(\mu)$.
+\end{proof}
+
+\begin{lemma}[site symbols; analytic]\label{lem:sitesym}
+For every field $K$ and every $\mu\in(\overline K^{\times})^3$ with $\mu\ne(1,1,1)$, $\rk[m_A(\mu),m_B(\mu)]=2$.
+At $\mu=(1,1,1)$ the rank is $2$ over $\Q$ (a $2\times2$ minor equals $\det\begin{pmatrix}2&1\\1&2\end{pmatrix}=3$) and $1$ over $\GF$.
+\end{lemma}
+\begin{proof}
+Re-anchoring a type multiplies its column by a monomial, which does not change the rank; anchor every type at the first site of
+its axial edge. Choose $a$ with $\mu_a\ne1$ and an axis $b\ne a$. The two types with the $A$-edge $\{p,p+2e_b\}$ and apices
+$q$, $q+2e_a$ (both allowed, LAT:12--16) have equal $m_A$-entries and $m_B$-entries $\mu^{n}$, $\mu^{n}\mu_a$. A relation
+$c_Am_A(\mu)+c_Bm_B(\mu)=0$ therefore gives $c_B\mu^n(\mu_a-1)=0$, so $c_B=0$; the same argument with a $B$-edge gives $c_A=0$.
+At $\mu=(1,1,1)$ the rows of a type with two $A$- and one $B$-vertex and of a type with one $A$- and two $B$-vertices are
+$(2,1)$ and $(1,2)$; their determinant is $3$, a unit over $\Q$ and $0$ over $\GF$, and every row of $[m_A(1),m_B(1)]$ is
+$(2,1)$ or $(1,2)$, which are proportional mod $3$.
+\end{proof}
+
+\begin{lemma}[free rank-2 submodule]\label{lem:free2}
+Let $X$ satisfy $X\,m_A=X\,m_B=0$, let $A$, $t=\mu+u$ be as in Lemma~\ref{lem:filt} and suppose $\rk[m_A(\mu),m_B(\mu)]=2$. Then
+$c\mapsto c_Am_A(t)+c_Bm_B(t)$ is injective $A^2\to A^{24}$, so $\dim_{\overline K}\ker X(t)\ge2\dim A$.
+\end{lemma}
+\begin{proof}
+Choose rows $i,j$ with $\delta(\mu)\ne0$ for $\delta=\det\begin{pmatrix}m_A[i]&m_B[i]\\m_A[j]&m_B[j]\end{pmatrix}$. Then
+$\delta(t)\equiv\delta(\mu)\bmod\mathfrak m$ is a unit of $A$, and $\delta(t)^{-1}\operatorname{adj}(\cdot)$ composed with the
+projection to rows $i,j$ is a left inverse. The image lies in $\ker X(t)$ since $X\,m_A=X\,m_B=0$.
+\end{proof}
+
+\begin{proposition}[characteristic $0$; computer-assisted]\label{prop:q}
+Assume (B), (C1), (E0). Then $\dim_\Q\ker D_2^{\mathrm{loc}}(L)=2L^3$ for every $L\ge1$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:certS}, (C1) and (E0) hold for $S$. $t^L-1$ is separable over $\Q$, so $R_L\otimes\overline\Q\cong\bigoplus_{\mu\in\mu_L^3}\overline\Q$
+and the kernel splits. At each $\mu$, (C1) gives $\dim\ker S(\mu)\le2$, and Lemma~\ref{lem:sitesym} (including $\mu=1$ over $\Q$) with
+(E0) gives $\ge2$. Sum over the $L^3$ characters; dimensions do not change under $\Q\subset\overline\Q$.
+\end{proof}
+
+\paragraph{The trivial fibre via a standard system of parameters.}
+In this paragraph $K=\GF$. Let $P=\GF[t_1^{\pm1},t_2^{\pm1},t_3^{\pm1}]$, $x_a=t_a-1$, $\mathfrak m=(x_1,x_2,x_3)\subset P$ (a maximal
+ideal, $P/\mathfrak m=\GF$), $\mathcal O=P_{\mathfrak m}$, $\mathcal N'=\operatorname{coker}_P\bigl(S^{\mathsf T}\colon P^{R}\to P^{24}\bigr)$,
+that is, $P^{24}$ modulo the row module of $S$, and $\mathcal N=\mathcal N'_{\mathfrak m}$ (the letters $M$ and $A$ keep their meaning
+elsewhere in the paper). For $\mathbf n=(n_1,n_2,n_3)$ with all $n_a\ge1$ put
+$J_{\mathbf n}=(x_1^{n_1},x_2^{n_2},x_3^{n_3})$ (powers of the individual generators, not powers of $\mathfrak m$),
+$B_{\mathbf n}=P/J_{\mathbf n}=\GF[x_1,x_2,x_3]/J_{\mathbf n}$ and
+$\kappa(\mathbf n)=\dim_{\GF}\ker\bigl(S\colon B_{\mathbf n}^{24}\to B_{\mathbf n}^{R}\bigr)$. Let $\kappa_n:=\dim_{\GF}\ker D_2^{\mathrm{loc}}(n)$.
+For $q=3^b$ one has $t_a^{q}-1=x_a^{q}$ in characteristic $3$, so $R_q=B_{(q,q,q)}$ and $\kappa_q=\kappa(q,q,q)$.
+
+\noindent\emph{Results used from the literature (as stated there; their proofs are not reproduced here).} Let $\mathcal A$ be a
+noetherian local ring with maximal ideal $\mathfrak n$, $E$ a finitely generated $\mathcal A$-module with $d=\dim E\ge1$,
+$a_1,\dots,a_d$ a system of parameters (s.o.p.) of $E$ and $\mathfrak q=(a_1,\dots,a_d)$.
+(L1) \cite[p.~1]{trung1986}: $I(\mathfrak q;E):=\ell(E/\mathfrak qE)-e(\mathfrak q;E)$, with $\ell$ the length and $e$ the multiplicity,
+and $I(E):=\sup I(\mathfrak q;E)$, where $\mathfrak q$ runs through all parameter ideals of $E$.
+(L2) \cite[Lemma~2.2]{trung1986}: for an arbitrary s.o.p.\ of $E$,
+$I(a_1^{n_1},\dots,a_d^{n_d};E)\le I(a_1^{m_1},\dots,a_d^{m_d};E)$ for all positive integers $n_1\le m_1,\dots,n_d\le m_d$.
+(L3) \cite[\S2, Definition and Theorem~2.1]{trung1986}: $a_1,\dots,a_d$ is called a \emph{standard} s.o.p.\ of $E$ if
+$I(a_1^2,\dots,a_d^2;E)=I(\mathfrak q;E)$; this holds if and only if $E$ is a generalized Cohen--Macaulay module with
+$I(E)=I(\mathfrak q;E)$.
+(L4) \cite[Lemma~43.15.3, Tag~0AZX]{stacks}: for an ideal of definition $I$ and $d\ge\dim\operatorname{Supp}E$,
+$e_I(E,d)=\sum_{\mathfrak p}\ell_{\mathcal A_{\mathfrak p}}(E_{\mathfrak p})\,e_I(\mathcal A/\mathfrak p,d)$ over the primes $\mathfrak p$
+with $\dim\mathcal A/\mathfrak p=d$; \cite[Theorem~43.15.5, Tag~0AZZ]{stacks}: for $I=(f_1,\dots,f_r)$,
+$e_I(E,r)=\sum_i(-1)^i\ell_{\mathcal A}H_i\bigl(K_\bullet(f_1,\dots,f_r)\otimes_{\mathcal A}E\bigr)$. For $d=\dim\operatorname{Supp}E$,
+$e_I(E,d)$ is the (Samuel) multiplicity $e(I;E)$ \cite[Definition~43.15.1, Tag~0AZV]{stacks}.
+
+\begin{lemma}[duality on $B_{\mathbf n}$; analytic]\label{lem:dual}
+For every $\mathbf n$, $\ell_{\mathcal O}(\mathcal N/J_{\mathbf n}\mathcal N)=\dim_{\GF}\mathcal N'/J_{\mathbf n}\mathcal N'=\kappa(\mathbf n)$.
+\end{lemma}
+\begin{proof}
+$B_{\mathbf n}$ is local with maximal ideal $\mathfrak mB_{\mathbf n}$ and residue field $\GF$, so $J_{\mathbf n}$ is $\mathfrak m$-primary,
+$\mathcal N'/J_{\mathbf n}\mathcal N'=\mathcal N/J_{\mathbf n}\mathcal N$, and its $\mathcal O$-length is its $\GF$-dimension. $B_{\mathbf n}$ has the monomial basis $x^{c}$,
+$0\le c_a<n_a$; the functional $\lambda(f)=[x_1^{n_1-1}x_2^{n_2-1}x_3^{n_3-1}]f$ (coefficient) gives a perfect pairing
+$(f,g)\mapsto\lambda(fg)$, since $x^c$ pairs nontrivially only with $x^{\mathbf n-\mathbf 1-c}$. Put
+$\langle v,w\rangle=\sum_i\lambda(v_iw_i)$ on $B_{\mathbf n}^{24}$ and on $B_{\mathbf n}^{R}$. Multiplication by an element of
+$B_{\mathbf n}$ is self-adjoint, so $\langle Sv,w\rangle=\langle v,S^{\mathsf T}w\rangle$, and $S$, $S^{\mathsf T}$ have the same
+$\GF$-rank on $B_{\mathbf n}$. Hence
+$\dim\mathcal N'/J_{\mathbf n}\mathcal N'=24\dim B_{\mathbf n}-\rk S^{\mathsf T}=24\dim B_{\mathbf n}-\rk S=\kappa(\mathbf n)$.
+(The equality of row and column rank of a matrix over $\GF$ does not suffice by itself: the $\GF$-transpose of $S$ in a monomial basis
+of $B_{\mathbf n}^{24}$ is in general not $S^{\mathsf T}$.)
+\end{proof}
+
+\begin{proposition}[standard system; computer-assisted inputs and literature]\label{prop:gcm}
+Assume (B), (C2), (E0), (E2), (E3$'$). Then $x_1,x_2,x_3$ is a standard s.o.p.\ of $\mathcal N$ in the sense of (L3), $\mathcal N$ is
+a generalized Cohen--Macaulay $\mathcal O$-module with $I(\mathcal N)=3$, and
+\[
+\kappa(\mathbf n)=\ell_{\mathcal O}(\mathcal N/J_{\mathbf n}\mathcal N)=2n_1n_2n_3+3\qquad\text{for all }n_1,n_2,n_3\ge1 .
+\]
+In particular $\kappa_{3^b}=2\cdot27^b+3$ for every $b\ge0$.
+\end{proposition}
+\begin{proof}
+\emph{Rank.} By Lemma~\ref{lem:certS}, (C2), (E0), (E2), (E3$'$) hold for $S$. (C2) gives a nonzero $22\times22$ minor of $S$ over $\GF$,
+so $\rk S\ge22$ over the fraction field of $P$. By (E0), $m_A,m_B\in\ker S$, and by Lemma~\ref{lem:sitesym} a $2\times2$ minor of
+$[m_A,m_B]$ is nonzero at some $\mu\ne(1,1,1)$, hence nonzero in $P$; so $\rk S\le22$. Thus $\mathcal N'$ and $\mathcal N$ have rank $2$,
+$\operatorname{Supp}\mathcal N=\operatorname{Spec}\mathcal O$, and $\dim\mathcal N=\dim\mathcal O=3$ ($\mathcal O$ is a regular local ring
+of dimension $3$).
+
+\emph{Lengths.} By Lemma~\ref{lem:dual}, (E2) and (E3$'$), $\ell_{\mathcal O}(\mathcal N/J_{(1,1,1)}\mathcal N)=\kappa_1=5$ and
+$\ell_{\mathcal O}(\mathcal N/J_{(3,3,3)}\mathcal N)=\kappa_3=57$. In particular $x_1,x_2,x_3$ is an s.o.p.\ of $\mathcal N$, and so is
+$x_1^{n_1},x_2^{n_2},x_3^{n_3}$ for every $\mathbf n$.
+
+\emph{Multiplicities.} $x_1^{n_1},x_2^{n_2},x_3^{n_3}$ is an $\mathcal O$-regular sequence, so the Koszul complex resolves
+$\mathcal O/J_{\mathbf n}$ and (L4) gives $e(J_{\mathbf n};\mathcal O)=\ell_{\mathcal O}(\mathcal O/J_{\mathbf n})=n_1n_2n_3$ (monomial
+basis). $\mathcal O$ is a domain of dimension $3$, so $(0)$ is the only prime with $\dim\mathcal O/\mathfrak p=3$, and (L4) gives
+$e(J_{\mathbf n};\mathcal N)=\rk(\mathcal N)\,e(J_{\mathbf n};\mathcal O)=2n_1n_2n_3$.
+
+\emph{Standard system.} Hence $I(J_{(1,1,1)};\mathcal N)=5-2=3$ and $I(J_{(3,3,3)};\mathcal N)=57-54=3$. (L2), applied to powers of the
+fixed s.o.p.\ $x_1,x_2,x_3$, gives $3\le I(J_{(2,2,2)};\mathcal N)\le3$, so the system is standard by (L3), and $\mathcal N$ is generalized
+Cohen--Macaulay with $I(\mathcal N)=I(J_{(1,1,1)};\mathcal N)=3$. For arbitrary $\mathbf n$, (L2) and the supremum in (L1) give
+$3=I(J_{(1,1,1)};\mathcal N)\le I(J_{\mathbf n};\mathcal N)\le I(\mathcal N)=3$, so
+$\ell_{\mathcal O}(\mathcal N/J_{\mathbf n}\mathcal N)=2n_1n_2n_3+3$, which is $\kappa(\mathbf n)$ by Lemma~\ref{lem:dual}. For
+$\mathbf n=(3^b,3^b,3^b)$ this is $\kappa_{3^b}=2\cdot27^b+3$.
+\end{proof}
+
+\begin{proposition}[characteristic $3$, all $L$; computer-assisted]\label{prop:f3}
+Assume (B), (C2), (E0), (E2), (E3$'$). Then for every $L=3^bm$ with $3\nmid m$ and every $b\ge0$,
+\[
+\dim_{\GF}\ker D_2^{\mathrm{loc}}(L)=\kappa_{3^b}+2\cdot27^b(m^3-1)=2L^3+3 .
+\]
+The value $\kappa_{3^b}$ is taken from Proposition~\ref{prop:gcm}; (E4) is not used.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:certS}, (C2), (E0), (E2), (E3$'$) hold for $S$, with $\kappa_1=5$ and $\kappa_3=57$.
+(C2) gives $V(I_{\GF}(S))\subseteq\{1\}$ over $\overline{\GF}$, hence $\dim\ker S(\mu)\le2$ for $\mu\ne1$. Since $3\nmid m$,
+$t^L-1=(t^m-1)^{3^b}=\prod_{\zeta\in\mu_m}(t-\zeta)^{3^b}$ with pairwise coprime factors, so by the Chinese remainder theorem
+$R_L\otimes\overline{\GF}\cong\bigoplus_{\mu\in\mu_m^3}A_\mu$ with $A_\mu=\overline{\GF}[u]/(u_a^{3^b})$, $t_a=\mu_a+u_a$,
+$\dim A_\mu=27^b$, and the kernel splits accordingly. For $\mu\ne1$: Lemma~\ref{lem:filt} gives $\le2\cdot27^b$, and
+Lemmas~\ref{lem:sitesym} and~\ref{lem:free2} give $\ge2\cdot27^b$. The summand $\mu=1$ is $R_{3^b}\otimes\overline{\GF}$, with kernel
+dimension $\kappa_{3^b}$. Summation gives $\kappa_{3^b}+2\cdot27^b(m^3-1)$, and $\kappa_{3^b}-2\cdot27^b=3$ for every $b\ge0$ by
+Proposition~\ref{prop:gcm} (for $b=0,1$ directly from (E2), (E3$'$): $5-2$, $57-54$). Here $D_2^{\mathrm{loc}}(L)$ is the periodized
+symbol on the whole torus; only its summand at $\mu=1$ is governed by the localization $\mathcal N$ (Lemma~\ref{lem:dual}), and none of the
+steps for $\mu\ne1$ depends on $b$.
+For $b=2$ the value $\kappa_9=1461$ agrees with the catalogue number (E4) via Lemma~\ref{lem:bridge}; this is a control, not an input.
+\end{proof}
+
+\begin{lemma}[bridge to the catalogue HT; analytic]\label{lem:bridge}
+For every $L\ge5$ the catalogue matrix $D_2(L)$ (HT, LAT:91--95) and $D_2^{\mathrm{loc}}(L)$ have the same row space over
+every field, and $\dim\ker D_2(L)=\dim\ker D_2^{\mathrm{loc}}(L)$.
+\end{lemma}
+\begin{proof}
+For $L\ge5$, Lemma~\ref{lem:local} gives a bijection between cell-translation classes of hexads of $\Lambda_\infty$ and those of
+$\Lambda_L$ that preserves the decomposition sets, and the translation action on the hexads of $\Lambda_L$ is free. Hence the hexads
+of $\Lambda_L$ are exactly the $|\mathcal C|L^3$ translates of the classes, each with exactly the projected decompositions. The triangles of
+$\Lambda_L$ are the $24L^3$ translates of the types, pairwise distinct for $L\ge3$, which identifies the columns. By construction of $S$
+(all decompositions of each class) the rows of $D_2^{\mathrm{loc}}(L)$ are, hexad by hexad, the differences $\one_{z_j}-\one_{z_0}$ over the
+full decomposition set, so Lemma~\ref{lem:rowspace} gives equal row spaces. This concerns the geometric symbol $S$ only; it says
+nothing about $S_Z$, which is related to $S$ solely by (B) and Lemma~\ref{lem:certS}.
+\end{proof}
+
+\begin{lemma}[$L=4$, catalogue identity (E5); computer-assisted]\label{lem:E5}
+Assume (E5): on $\Lambda_4$ the set of HT hexads equals the set of translates of the local classes ($4992$ in both), the
+decomposition counts satisfy $\sum_{S}k_{\mathrm{HT}}(S)=\sum_{S}k_{\mathrm{loc}}(S)$, and the $24\cdot4^3$ torus triangles are distinct.
+Then $D_2(4)$ and $D_2^{\mathrm{loc}}(4)$ have the same row space.
+\end{lemma}
+\begin{proof}
+A local decomposition of a hexad consists of two translates of types; for $L\ge3$ their minimal-image distances on $\Lambda_L$
+equal the distances on $\Lambda_\infty$, so both triangles are allowed on $\Lambda_4$ and every local decomposition is an HT
+decomposition: $k_{\mathrm{loc}}(S)\le k_{\mathrm{HT}}(S)$ for every hexad. Equal sums force equality hexad by hexad, so the
+decomposition sets agree, and Lemma~\ref{lem:rowspace} applies.
+\end{proof}
+
+\begin{corollary}[paper object; computer-assisted]\label{cor:HT}
+Under (B), (C1), (C2), (E0), (E2), (E3$'$) and, for $L=4$, (E5): $\dim_\Q\ker D_2(L)=2L^3$ and
+$\dim_{\GF}\ker D_2(L)=2L^3+3$ for every $L\ge4$. (E4) is not a hypothesis: Proposition~\ref{prop:gcm} gives $\kappa_9=1461$, and by
+Lemma~\ref{lem:bridge} the computed HT number $\dim_{\GF}\ker D_2(9)=1461$ of Theorem~\ref{thm:gf3} agrees with it (a control).
+$L\in\{1,2,3\}$ is excluded for the catalogue; in particular the HT kernel on $\Lambda_3$ ($54$) is not $\kappa_3=57$ and is not used.
+\end{corollary}
+
+\begin{corollary}[rational kernel; computer-assisted]\label{cor:kerQ}
+Under the hypotheses of Corollary~\ref{cor:HT} for $\Q$: for every $L\ge4$, $\ker_\Q D_2(L)=\spn_\Q M$ (the row space of $M$).
+\end{corollary}
+\begin{proof}
+$D_2M^{\mathsf T}=0$ by construction (Section~\ref{sec:relations}), so $\spn_\Q M\subseteq\ker_\Q D_2$; $\dim\spn_\Q M=\rk_\Q M=N=2L^3$
+by Lemma~\ref{lem:ranks} ($L\ge3$), which equals $\dim_\Q\ker D_2(L)$ by Corollary~\ref{cor:HT}.
+\end{proof}
+
+\begin{corollary}[$\GF$ kernel $=U+W$; computer-assisted]\label{cor:kerUW}
+Under the hypotheses of Corollary~\ref{cor:HT} for $\GF$: for every $L\in3\mathbb N$ with $L\ge6$ (including $27\mid L$),
+$\ker_{\GF}D_2(L)=U+W=\spn_{\GF}(M,\one,w_x,w_y,w_z)$.
+\end{corollary}
+\begin{proof}
+$U+W\subseteq\ker_{\GF}D_2$ by Corollary~\ref{cor:incl}, and $\dim_{\GF}(U+W)=N+3=2L^3+3$ by Lemma~\ref{lem:ranks}; Corollary~\ref{cor:HT}
+gives the same kernel dimension.
+\end{proof}
+
+\begin{remark}[Smith factors divisible by $3$]\label{rem:smith3}
+For every $L\ge4$, both parts of Corollary~\ref{cor:HT} give $\rk_\Q D_2-\rk_{\GF}D_2=(|F|-2L^3)-(|F|-2L^3-3)=3$;
+hence the integer matrix $D_2(L)$ has exactly three nonzero Smith invariant factors divisible by $3$. Their $3$-adic exponents and other
+prime divisors are not determined by this count; see Proposition~\ref{prop:smithall} (draft). This needs both the rational and the $\GF$ statement for the same matrix.
+\end{remark}
+
+\begin{proposition}[integral structure and Smith factors, all $L$; computer-assisted]\label{prop:smithall}
+\todo{Draft of 10--11 December 2026. Read once by a second role (a different AI model) on 11 December 2026; its remarks are incorporated.
+That reading checked the argument and (S2) by hand; it did not rerun the computations behind (S1), (S3), (S4), (S5).}
+Let $\mathcal R=\Z[t_1^{\pm1},t_2^{\pm1},t_3^{\pm1}]$, $\mathfrak m=(3,t_1-1,t_2-1,t_3-1)$, and let
+$\mathcal M=\mathcal R^{24}/\mathrm{row}(S)$ be the cokernel of the row module of the local symbol. Assume (S1)--(S4) below, and (S5) for the last sentence of (iii). Then:
+\begin{enumerate}
+\item There is a $\mathcal R$-submodule $J\subset\mathcal R^2$ with $\mathcal M\cong J$ and $\mathcal R^2/J\cong\mathcal R/\mathfrak m=\GF$
+      (trivial translation action). In particular $\mathcal M$ is torsion-free of rank $2$, and it is projective away from $\mathfrak m$.
+\item For every $L\ge1$, with $\mathcal R_L=\mathcal R/(t_a^L-1)_{a=1,2,3}$,
+      \[
+        \mathcal R_L^{24}/\mathrm{row}\bigl(D_2^{\mathrm{loc}}(L)\bigr)\;\cong\;\Z^{2L^3}\oplus(\Z/3)^3
+      \]
+      as abelian groups (no translation-equivariant splitting is claimed), and the torsion part is $\operatorname{Tor}_1^{\mathcal R}(\GF,\mathcal R_L)\cong\GF^3$, one copy of $\GF$ for each translation direction.
+\item Hence the nonzero Smith invariant factors of the integer matrix $D_2^{\mathrm{loc}}(L)$ are $1$ (with multiplicity $22L^3-3$)
+      and $3,3,3$, for every $L\ge1$; no prime other than $3$ occurs and the $3$-adic exponents are $(1,1,1)$, also when $3\mid L$.
+      The same holds for the catalogue matrix $D_2(L)$ for every $L\ge5$, because the proof of Lemma~\ref{lem:bridge} identifies the
+      two row modules hexad by hexad over $\Z$ (the difference identity of Lemma~\ref{lem:rowspace} has coefficients $\pm1$). For $L=4$ the same
+      conclusion holds under (S5).
+\end{enumerate}
+Inputs (finite exact computations on the regenerated symbol $S$, after the elimination with $19$ unit pivots, which leaves a
+$43\times5$ matrix $P$ over $\mathcal R$ with $\mathcal M\cong\mathcal R^5/\mathrm{row}(P)$; here $x=t_1$, $y=t_2$, $z=t_3$).
+That $S$ is the symbol of all hexad classes is taken from the inputs of Corollary~\ref{cor:HT} and is not rechecked here:
+\begin{itemize}
+\item[(S1)] $PQ=0$ for the $5\times2$ matrix $Q$ with columns
+  $q_1=(1+x,\;1+x,\;xyz,\;x(1+z),\;xyz)$ and $q_2=(-x,\;z-1-x,\;yz(1+z-x),\;yz-x-xz,\;yz)$.
+  These are the site symbols on the five remaining types: $q_1=m_A$ and $q_2=yz\,m_B-m_A$, so $J$ is the image of the
+  site-incidence map after the unimodular change of coordinates $(a,b)\mapsto(a,\,yz\,b-a)$ of $\mathcal R^2$, and $\mathcal R^2/J$ records the
+  site content modulo triangles. In the geometric site coordinates $(a,b)$ the quotient map is $(a,b)\mapsto a(1)+b(1)\bmod3$, the total number
+  of sites modulo $3$ (every triangle has three sites); it is \emph{not} the $A$-count minus the $B$-count.
+\item[(S2)] $I_2(Q)=\mathfrak m$ and $I_1(Q)=\mathcal R$. Indeed the minors give, up to units, $x-z$, $1+x+x^2$ and $1+2x+x^2-xz$, hence
+  $1+2x$, $3=4(1+x+x^2)-(1+2x)^2$, $x-1$, $z-1$, and from a further minor $y-1$; all $2\times2$ minors vanish at $t=1$ modulo $3$, and
+  the entry $yz$ is a unit.
+\item[(S3)] All entries of $P$ lie in $\mathfrak m$, and the image of $\mathrm{row}(P)$ in
+  $\mathfrak m\mathcal R^5/\mathfrak m^2\mathcal R^5$ (an $\GF$-space of dimension $20$) has dimension $6$.
+\item[(S4)] $27\in I_3(P)$ (an explicit identity $27=\sum_ih_i\Delta_i$ with $3\times3$ minors $\Delta_i$ and $h_i\in\mathcal R$, verified by
+  multiplying out; $I_3(P)$ is the Fitting ideal $\mathrm{Fitt}_2(\mathcal M)$ and does not depend on the choice of pivots), and modulo $3$
+  the elements $(x-1)^3$, $(y-1)^3$, $(z-1)^3$ lie in $I_3(P)$.
+\item[(S5)] For $L=4$ a direct comparison of all $4992$ hexads and their decomposition sets in the catalogue and in the periodized symbol
+  finds them equal (the same comparison for $L=5,6$ is a control).
+\end{itemize}
+\end{proposition}
+\begin{proof}
+Let $J=\mathrm{row}(Q)\subset\mathcal R^2$ and $K=\ker(v\mapsto vQ)\subset\mathcal R^5$, so $\mathcal R^5/K\cong J$ and, by (S1),
+$\mathrm{row}(P)\subseteq K$. By (S2) the module $\mathcal R^2/J$ has Fitting ideals $\mathrm{Fitt}_0=\mathfrak m$ and
+$\mathrm{Fitt}_1=\mathcal R$; it is therefore locally cyclic with annihilator $\mathfrak m$, that is, $\mathcal R^2/J\cong\mathcal R/\mathfrak m$.
+More directly: the entry $yz$ of $Q$ is a unit; clearing its row and column by invertible operations leaves one column whose entries
+generate $I_2(Q)=\mathfrak m$, so after a change of basis of $\mathcal R^2$ one has $J=\mathcal R\oplus\mathfrak m$.
+
+\emph{$\mathrm{row}(P)=K$ away from $\mathfrak m$.} By (S4) every prime containing $I_3(P)$ contains $3$ and $t_a-1$, so it is
+$\mathfrak m$. At a prime $\mathfrak p\ne\mathfrak m$ some $3\times3$ minor of $P$ is a unit, so three rows of $P$ span a rank-$3$
+direct summand of $\mathcal R_{\mathfrak p}^5$ contained in $K_{\mathfrak p}$; since $J_{\mathfrak p}=\mathcal R_{\mathfrak p}^2$, also
+$K_{\mathfrak p}$ has rank $3$. Writing $A$ for the span of the three rows, $K_{\mathfrak p}/A$ is a rank-$0$ submodule of the free module
+$\mathcal R_{\mathfrak p}^5/A$ over a domain, hence zero.
+
+\emph{$\mathrm{row}(P)=K$ at $\mathfrak m$.} The local ring $\mathcal R_{\mathfrak m}$ is regular of dimension $4$ with regular system
+of parameters $3,t_1-1,t_2-1,t_3-1$, and $J_{\mathfrak m}\cong\mathfrak m_{\mathfrak m}\oplus\mathcal R_{\mathfrak m}$ needs five
+generators. Hence the given surjection $\mathcal R_{\mathfrak m}^5\to J_{\mathfrak m}$ is minimal, and an invertible change of basis of
+$\mathcal R_{\mathfrak m}^5$ turns it into the standard one with images $(1,0),(0,p_1),\dots,(0,p_4)$, where $p=(3,t_1-1,t_2-1,t_3-1)$.
+There the kernel is generated by the six Koszul relations $p_ie_j-p_je_i$ ($i<j$), because $p$ is a regular sequence; their classes in
+$\mathfrak m\mathcal R^5/\mathfrak m^2\mathcal R^5$ are linearly independent, since the basis term $\bar p_ie_j$ with $i<j$ occurs in exactly
+one of them, and the change of basis preserves this. Thus $K/\mathfrak mK\to\mathfrak m\mathcal R^5/\mathfrak m^2\mathcal R^5$ is injective with image of dimension $6$,
+that is, $K\cap\mathfrak m^2\mathcal R^5=\mathfrak mK$ locally. By (S3) the image of $\mathrm{row}(P)\subseteq K$ in that space already has dimension $6$, so
+$K=\mathrm{row}(P)+(K\cap\mathfrak m^2\mathcal R^5)=\mathrm{row}(P)+\mathfrak mK$ locally, and Nakayama's lemma gives equality. This proves (i).
+
+\emph{(ii) and (iii).} Tensor $0\to J\to\mathcal R^2\to\GF\to0$ with $\mathcal R_L$. Since $t_1^L-1,t_2^L-1,t_3^L-1$ is a regular sequence in
+$\mathcal R$ contained in $\mathfrak m$, the Koszul complex gives $\operatorname{Tor}_1^{\mathcal R}(\GF,\mathcal R_L)\cong\GF^3$, and
+$\operatorname{Tor}_1^{\mathcal R}(\mathcal R^2,\mathcal R_L)=0$. (Regularity: after dividing by the first $i-1$ relations, $t_i$ is still a free Laurent variable and $t_i^L-1$ is monic in it. On $\GF$
+all three act as zero, so the differentials of the tensored Koszul complex vanish; this holds for every $L\ge1$, also for $3\mid L$.)
+Thus $0\to\GF^3\to\mathcal M\otimes\mathcal R_L\to\mathcal R_L^2\to\GF\to0$ is exact. The image in $\mathcal R_L^2\cong\Z^{2L^3}$ has
+index exactly $3$ and is free abelian; so the torsion subgroup of $\mathcal M\otimes\mathcal R_L$ is exactly $\GF^3$, and the extension
+splits as abelian groups. With $24L^3$ columns and free rank $2L^3$ there are $22L^3$ nonzero Smith factors, three equal to $3$ and the others $1$. The cokernel of the row module determines the nonzero Smith invariant factors.
+\end{proof}
+
+\begin{remark}[windings and the torsion; draft]\label{rem:windtors}
+\todo{Draft of 10--11 December 2026; the identification of $U$ follows the second reading, the elements $\delta_a$ below were added afterwards
+and have not been read by a second role.}
+Let $L\ge4$, let $C$ be the cokernel of the integer row module of $D_2(L)$ and $T\cong(\Z/3)^3$ its torsion subgroup
+(Proposition~\ref{prop:smithall}). Then $\ker_{\GF}D_2=\operatorname{Hom}_\Z(C,\GF)$, and since $C/T$ is free there is an exact sequence
+$0\to\operatorname{Hom}(C/T,\GF)\to\operatorname{Hom}(C,\GF)\to\operatorname{Hom}(T,\GF)\to0$.
+
+\emph{$U$ is the first term.} By Proposition~\ref{prop:smithall} the site map identifies $C/T$ with $H=\{v\in\Z^N:\sum_iv_i\equiv0\bmod3\}$.
+An integer linear form on $H$ is a rational form on $\Z^N$ whose coefficients have integer differences ($e_i-e_j\in H$) and lie in
+$\tfrac13\Z$ ($3e_i\in H$); so the dual of $H$ is generated by the site coordinates and $v\mapsto\sum_iv_i/3$. On triangles these pull back
+to the rows of $M$ and to $\one$. Hence $U=\spn_{\GF}(M,\one)=\operatorname{Hom}(C/T,\GF)$, of dimension $N$, and
+$\ker_{\GF}D_2/U\cong\operatorname{Hom}(T,\GF)$ has dimension $3$.
+
+\emph{The windings are independent modulo $U$ for every $L\ge3$.} For an axis $a$ with $b,c$ the two other axes, let $p_i=2ie_a$,
+$q_i=p_i-e_a+e_b+e_c$, and $\delta_a=\sum_{i=0}^{L-1}\bigl(\{p_i,p_i+2e_b,q_i\}-\{p_i,p_i+2e_b,q_i+2e_a\}\bigr)$; both sets are triangles with
+the same axis bond and two of its four apices. Since $q_i+2e_a=q_{i+1}$, the site contents telescope around the torus: $M\delta_a=0$ and
+$\one^{\mathsf T}\delta_a=0$, so $U$ vanishes on $\delta_a$. All raw coordinates of the triangles involved lie in $[0,2L)$ except the
+$a$-coordinate $-1$ of $q_0$, which contributes $-1\equiv2$; hence $w_{a'}^{\mathsf T}\delta_a\equiv2\,\delta_{aa'}\pmod3$.
+A direct computation for $L=4,\dots,8$ confirms these values. This extends the second part of Lemma~\ref{lem:ranks} from $L\in3\mathbb N$ to
+all $L\ge3$: $\dim_{\GF}(U+W)=N+3$.
+
+\emph{Consequence.} With Corollary~\ref{cor:wind} ($L\ge6$) and Corollary~\ref{cor:HT}, $\ker_{\GF}D_2(L)=U+W$ for every $L\ge6$, also when
+$3\nmid L$. For $L=4,5$ the conservation $D_2w_a\equiv0\pmod3$ is not covered by Corollary~\ref{cor:wind}; a direct computation on the
+catalogue gives it for all rows (also again for $L=6,7,8$), together with $\dim_{\GF}(U+W)=N+3$, so the same holds there by computation.
+The restrictions of $w_x,w_y,w_z$ to $T$ then form a basis of $\operatorname{Hom}(T,\GF)$, and the classes of $\delta_x,\delta_y,\delta_z$ are a
+dual basis of $T$ up to the factor $2$. That $\delta_a$ represents the Koszul class of the direction $a$ in
+$\operatorname{Tor}_1^{\mathcal R}(\GF,\mathcal R_L)$ is plausible from the construction (a site translated once around the axis $a$)
+but is not proved here.
+\end{remark}
+\begin{remark}[scope]
+(i) Corollaries~\ref{cor:kerQ} and~\ref{cor:kerUW} need Lemma~\ref{lem:ranks}, Corollary~\ref{cor:incl} and $D_2M^{\mathsf T}=0$; the
+dimension formula alone does not identify the kernel. For $3\nmid L$ Corollary~\ref{cor:kerUW} states nothing; the three directions beyond
+$U$ are identified with the windings only in Remark~\ref{rem:windtors} (draft), and there are no coverings ($3\nmid2L^3$), so the statement is
+purely formal there. Executable moves are covered
+only for $L\in3\mathbb N$, $L\ge6$, via Corollary~\ref{cor:realall}.
+(ii) For $b\ge3$ no kernel is computed. The certificate alone gives over $\GF$ only the rank-drop set $\{1\}$, not the Fitting ideal
+or the nilpotent structure of the trivial fibre; a point-like Fitting variety does not determine $\kappa_{3^b}$. The value
+$\kappa_{3^b}=2\cdot27^b+3$ for every $b$ comes instead from Proposition~\ref{prop:gcm}, which combines the finite values (E2),
+(E3$'$) and the rank from (C2), (E0) with the literature results (L1)--(L4), used as stated there; (L2) is applied only to powers of the
+fixed system $x_1,x_2,x_3$. No statement on the isomorphism type of $\mathcal N$ or of its completion is made.
+(iii) For the catalogue, $L\in\{1,2,3\}$ is excluded ($L=2$ is degenerate, $+2\equiv-2\bmod4$; on $\Lambda_3$ wrapping hexads with $k=3$
+occur and the HT kernel is $54$). The local statements hold for $L\ge1$.
+(iv) All definitions (triangles, hexads, $D_2$) and their readings are common to every computation used; no computation tests the
+definitions themselves.
+(v) Nothing here transfers to other spatial dimensions; the block length is $3^{bd}$ in $d$ dimensions and $S$, $\kappa$ are 3D data.
+No statement on reachability, ergodicity, fragmentation, nonlinear invariants or dynamics.
+\end{remark}
+
+\noindent\emph{Provenance and limits (visible draft note).} The inputs (C1), (C2), (E0), (E2), (E3$'$), (B) and (E5) are finite exact
+computations; (E4), the computed value of Theorem~\ref{thm:gf3} for $L=9$, is now only a control. Proposition~\ref{prop:gcm} in addition
+uses the literature results (L1)--(L4); these statements were read at the sources, and their proofs were not re-derived for this draft.
+As a consistency control, not an input, a further exact computation from the same definitions gave
+$\dim_{\GF}\mathcal N'/J_{\mathbf n}\mathcal N'=\kappa(\mathbf n)=2n_1n_2n_3+3$ for seven vectors $\mathbf n$ with a component that is not a power of $3$
+(up to $\mathbf n=(4,4,2)$, value $67$); the target values were fixed in advance and known to those running and checking it, so it is
+neither a blind test nor a proof. The certificate for (C1) and (C2) and the stored
+elimination data were produced and first checked within the same execution role. A separately written checking program with its own
+code regenerated $S$ from the definitions and compared it with $S_Z$, checked (E0), replayed the elimination with $19$ unit pivots in
+each ring and compared all entries of the stored reduced matrix, re-verified the ideal-membership identities and the ranks at $t=1$,
+and rechecked $\kappa_3=57$. All these numbers were known before the checks; the checks are neither blind tests nor predictions.
+All computations share the definitions of triangles, hexads and $D_2$ and their readings; no computation tests the definitions
+themselves. Only the spatially three-dimensional lattice is treated.

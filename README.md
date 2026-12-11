@@ -1,6 +1,6 @@
 # Netz-, Feld- und Kontaktmodelle
 
-Stand: 21. Oktober 2026; Nachträge vom 29. und 31. Oktober 2026; Abschnitt „Stand November 2026“ vom 13. November 2026, Nachtrag vom 15. November 2026, Nachtrag vom 10. Dezember 2026.
+Stand: 21. Oktober 2026; Nachträge vom 29. und 31. Oktober 2026; Abschnitt „Stand November 2026“ vom 13. November 2026, Nachtrag vom 15. November 2026, Nachtrag vom 10. Dezember 2026, Nachtrag vom 11. Dezember 2026 (mit einer Berichtigung).
 
 Der folgende Einstieg beschreibt den Arbeitsstand vom 21. Oktober. Seit dem 31. Oktober liegt der Schwerpunkt auf dem
 Ziel, aus Punktregeln eine lokale nichtabelsche Eichdynamik und daran Confinement mit thermischer Gegenprobe zu begründen;
@@ -261,8 +261,9 @@ raumzentrierten Gitter und sagt nichts über die Phase eines Quantenmodells.
 - **Kontrollen.** Direkte exakte Rechnung am periodisierten Symbol für L = 1 bis 9 und an der aus den
   Gitterdefinitionen aufgebauten Matrix für L = 4 und 5 ergibt dieselben Exponenten. Eine zunächst vermutete einfachere
   Struktur (Torsion als direkter Summand) wurde durch eine Rangrechnung widerlegt.
-- **Deutung (gerechnet am späten Abend des 10. Dezember).** Das ℤ/3 ist die Bilanz „Plätze auf dem einen Untergitter
-  minus Plätze auf dem anderen“ modulo 3: Die Abbildung, die den Kokern einbettet, ist die Zuordnung der Dreiecke zu
+- **Deutung (gerechnet am späten Abend des 10. Dezember; am 11. Dezember berichtigt).** Das ℤ/3 ist die Gesamtzahl
+  der Plätze modulo 3. Bis zum 11. Dezember stand hier fälschlich „Plätze auf dem einen Untergitter minus Plätze auf dem
+  anderen“; siehe den Nachtrag vom 11. Dezember. Die Abbildung, die den Kokern einbettet, ist die Zuordnung der Dreiecke zu
   ihren Plätzen. Die drei Faktoren 3 gehören zu den drei Windungen um den Kasten; für L = 4, 5 und 6 spannen
   Platzfunktionen, die Konstante und die Windungen den ganzen Kern modulo 3 auf.
 - **Grenzen.** Alle Skripte teilen dieselben Definitionen von Dreiecken und Sechsermotiven. Dass die Matrix aus den
@@ -272,3 +273,24 @@ raumzentrierten Gitter und sagt nichts über die Phase eines Quantenmodells.
   Gegenlesung steht weiter aus.
 - **Nachrechnen.** Skripte, Daten und die Liste der Prüfschritte:
   [reproducibility/trimer-smith-20261210](reproducibility/trimer-smith-20261210/README.md).
+
+### Nachtrag 11. Dezember 2026
+
+Exakte Computeralgebra an einem synthetischen Gittermodell: keine Messdaten, nicht begutachtet, KI-erstellt.
+
+- **Berichtigung.** Im Nachtrag vom 10. Dezember stand, das ℤ/3 der Umlagerungs-Relationen sei die Bilanz „Plätze auf
+  dem einen Untergitter minus Plätze auf dem anderen“ modulo 3. Das ist falsch. Richtig ist: die Gesamtzahl der Plätze
+  modulo 3 (jedes Dreieck hat drei Plätze). Die Differenz gilt nur in umgerechneten Koordinaten. Die Aussagen über die
+  Smith-Faktoren (1 und genau 3, 3, 3 für jede Kantenlänge) sind davon nicht berührt.
+- **Erste Gegenlesung.** Ein zweites KI-Modell (Codex) hat den Beweis einmal gelesen. Es hat die Algebra und eine der
+  Recheneingaben von Hand nachvollzogen, aber **keine der Rechnungen selbst wiederholt**. Ergebnis: Der Beweiskern trägt;
+  gefunden wurden der oben berichtigte Deutungsfehler, ein Fehler in der Sammelmeldung eines Prüfskripts (behoben, das
+  Ergebnis des Laufs war nicht betroffen) und mehrere ungenau benannte Voraussetzungen (jetzt im Text ausgeschrieben).
+- **Windungen für jede Kantenlänge.** Für jede Richtung gibt es eine einfache Kette von Dreiecksdifferenzen, auf der alle
+  Platzfunktionen und die Konstante verschwinden, die zugehörige Windung aber nicht. Damit sind die drei Windungen für
+  jede Kantenlänge unabhängig von den Platzfunktionen (bisher nur, wenn 3 die Länge teilt, sonst für L = 4, 5 gerechnet).
+  Nachgerechnet für L = 4 bis 8. Dieses Argument ist neu und noch von niemandem gegengelesen.
+- **Paper-Entwurf öffentlich.** Der Arbeitsentwurf 0.3 zum Trimermodell („Triangle trimer coverings of the body-centred
+  cubic lattice: local pair moves and their linear conservation laws“, 31 Seiten) liegt jetzt in
+  [model-lab/papers/trimer-bcc-v0.3](model-lab/papers/trimer-bcc-v0.3/README.md). Es ist ein Arbeitsentwurf mit offenen
+  Randnotizen, nicht eingereicht und nicht begutachtet.

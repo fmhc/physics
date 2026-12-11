@@ -65,7 +65,7 @@ def reduziert(v,E,piv):
         if v[c]: v=(v-v[c]*E[i])%3
     return not v.any()
 from math import comb
-done=set()
+done={}   # Achse -> kleinster gefundener Exponent (Korrektur 2026-12-11 nach Gegenlesung: vorher Menge von Paaren)
 for D in range(3,DMAX+1):
     mons=[m for m in itertools.product(range(D+1),repeat=3) if sum(m)<=D]; idx={m:i for i,m in enumerate(mons)}
     R=[]
@@ -79,12 +79,12 @@ for D in range(3,DMAX+1):
     E,piv=rref(np.stack(R))
     for a_ in range(3):
         for k in range(1,D+1):
-            if (a_,) in done or any((a_,kk) in done for kk in range(1,k)): break
+            if a_ in done: break
             v=np.zeros(len(mons),dtype=np.int64)
             for i in range(k+1):
                 e_=[0,0,0]; e_[a_]=i; v[idx[tuple(e_)]]=comb(k,i)*(-1)**(k-i)
             if reduziert(v,E,piv):
-                print(f'    Grad {D}: ({"xyz"[a_]}-1)^{k} liegt modulo 3 im Ideal',flush=True); done.add((a_,k)); break
+                print(f'    Grad {D}: ({"xyz"[a_]}-1)^{k} liegt modulo 3 im Ideal',flush=True); done[a_]=k; break
     print('    D',D,'Rang',len(piv),'von',len(mons),flush=True)
     if len(done)==3: break
-print('    Ergebnis (d):',sorted(done),'-> Nullstellenmenge modulo 3 ist nur (1,1,1):',len(done)==3)
+print('    Ergebnis (d):',{'xyz'[a_]:k for a_,k in sorted(done.items())},'-> alle drei Achsen gefunden, Nullstellenmenge modulo 3 ist nur (1,1,1):',set(done)=={0,1,2})

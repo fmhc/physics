@@ -1,0 +1,85 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=24mm]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\GF}{\mathbb{F}_3}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\todo}[1]{\textbf{[#1]}}
+
+\title{Triangle trimer coverings of the body-centred cubic lattice:\\
+local pair moves and their linear conservation laws}
+\author{Finn Hinrichsen}
+\date{Working draft 0.3 --- 11 December 2026 --- not peer reviewed, not submitted}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider hard coverings of the body-centred cubic (BCC) lattice on the
+three-torus by triangles, each formed by one axis bond between two
+next-nearest neighbours and their common nearest neighbour. Two triangles
+covering a six-site set can be replaced by another pair of triangles
+covering the same set (a \emph{pair move}). We determine the linear
+functionals of the triangle occupation numbers that annihilate all formal
+pair relations. Over $\Q$, on tori of linear size $L=3,6,9$, these are exactly
+the site functions; this is certified by modular rank bounds. Over $\GF$, on
+$L=6$ and $L=9$, they are exactly the site functions, the constant, and three
+winding functionals $W_x,W_y,W_z$; these $\GF$ ranks are reproduced by two
+separately written implementations that share the model definitions.
+For $L=6,9$, explicit covering witnesses show that every formal pair relation
+is executable in some valid covering, so both statements hold for executable
+moves on these sizes. For contrast, the same rank and catalogue code applied
+to triangle coverings of the face-centred cubic lattice, whose minimal moves
+were described in Ref.~\cite{devakul2018}, finds that the $6L$ layer windings
+are conserved over the integers and span $6L-3$ rational dimensions beyond the
+site functions on $L=3,6,9$. These kernel classifications were computed on the specified finite tori. A local symbol of the
+pair relations with finite exact certificates extends the rational statement to all $L\ge4$ and the $\GF$ statement to all
+$L\in3\mathbb{N}$, $L\ge6$ (computer-assisted); for sizes divisible by $9$, in particular by $27$, the present argument also uses
+results on generalized Cohen--Macaulay modules from the literature. Locality is proved analytically, and realizability extends to every $L\in3\mathbb{N}$, $L\ge6$,
+using finite periodic witnesses.
+\end{abstract}
+
+\noindent\textbf{Status.} Working draft (scaffold) with bullet points and
+draft sentences, made public as it stands on 11 December 2026. Not submitted and not peer reviewed.
+Passages in square brackets are open editorial notes, some of them in German. Numbers are taken from bound
+computational records. The text and the computations were produced largely with AI tools
+(Claude, Anthropic; Codex, OpenAI) under the direction of the author; errors are possible. \textbf{Draft provenance:}
+the FCC computations and the rational BCC certificate for $L=9$ quoted here come
+from a bound, non-blind reproduction after rebinding; following a formal stop, one
+additional review round was authorized and accepted subject to textual conditions
+implemented before binding. All shared mathematical results agree with the earlier run;
+the geometry and rank modules are unchanged, the comparison program and launcher were revised.
+
+\tableofcontents
+
+\input{sections/intro.tex}
+\input{sections/lattice.tex}
+\input{sections/relations.tex}
+\input{sections/realizability.tex}
+\input{sections/fcc.tex}
+\input{sections/fragmentation.tex}
+\input{sections/octahedra.tex}
+\input{sections/discussion.tex}
+\appendix
+\input{sections/appendix-tube-series.tex}
+\input{sections/bibliography.tex}
+
+\end{document}

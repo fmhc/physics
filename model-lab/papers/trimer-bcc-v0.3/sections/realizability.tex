@@ -1,0 +1,58 @@
+\section{Realizability lemma}\label{sec:real}
+
+\paragraph{Why needed.} $D_2$ lists \emph{formal} relations. A functional conserved by
+all moves that can actually be executed in some covering might in principle be larger
+than $\ker D_2$ if some relation never occurs.
+
+\begin{lemma}[computer-assisted; $L=6,9$]\label{lem:real}
+For $L\in\{6,9\}$ and every hexad $S$ with decompositions $z_i\neq z_j$, there is a
+valid covering of $\Lambda_L$ containing the two triangles of $z_i$; replacing them
+by those of $z_j$ yields a valid covering.
+\end{lemma}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & $L=6$ & $L=9$\\
+\midrule
+hexads with checked witness & 16\,848 & 56\,862\\
+unordered decomposition pairs realized & 23\,328 & 78\,732\\
+cell-translation classes (all witnessed) & 78 & 78\\
+witness coverings (all re-checked valid) & 927 & 927\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Witnesses: periodic lifts of $35$ coverings of $\Lambda_3$ suffice on both sizes
+  ($18$ used as witnesses).
+\item Lemma 0 (symmetry of the move relation): if $z_i\to z_j$ is executable in $C$,
+  then $z_j\to z_i$ is executable in the image covering.
+\end{itemize}
+
+\begin{proposition}\label{prop:exec}
+On $L=6,9$, a linear functional (over $\GF$ or $\Q$) is invariant under every executable
+pair move iff it lies in $\ker D_2$. Hence Theorems~\ref{thm:gf3} and~\ref{thm:q} hold for
+executable moves on these sizes.
+\end{proposition}
+\begin{proof}[Proof (sketch)]
+Each executable move changes $\one_C$ by a row-type vector $\one_{z_j}-\one_{z_i}$; by the
+lemma every such vector occurs. These span the row space of $D_2$ over any field. The
+extension to $\Q$ is a field-independent consequence of the same realizability witnesses;
+it is not a separate realizability computation.
+\end{proof}
+
+\input{sections/locality.tex}
+
+\input{sections/symbol.tex}
+
+\paragraph{Scope (must stay in text).}
+\begin{itemize}
+\item Says nothing about ergodicity, connectivity within a winding sector, nonlinear
+  invariants or frozen coverings (for these see Section~\ref{sec:frag}).
+\item For all $L\in3\mathbb N$, $L\ge6$, the locality property (V) -- the hexads of $\Lambda_L$ are translates of the same local
+  shapes as on $\Lambda_6$ and $\Lambda_9$ -- holds by the analytic Lemma~\ref{lem:local}, and the conclusion of Lemma~\ref{lem:real}
+  together with the equivalence of Proposition~\ref{prop:exec} follows by the computer-assisted Corollary~\ref{cor:realall}, whose finite
+  input is the list of periodic $\Lambda_3$ witness coverings. Theorems~\ref{thm:gf3} and~\ref{thm:q} keep their stated sizes;
+  the kernel equalities for further sizes are Corollaries~\ref{cor:kerQ} ($\ker_\Q D_2=\spn_\Q M$, $L\ge4$) and~\ref{cor:kerUW}
+  ($\ker_{\GF}D_2=U+W$, $L\in3\mathbb N$, $L\ge6$), both computer-assisted; for $9\mid L$, in particular $27\mid L$,
+  the present proof of the $\GF$ statement also uses Proposition~\ref{prop:gcm}.
+\end{itemize}

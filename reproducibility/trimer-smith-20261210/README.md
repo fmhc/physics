@@ -1,8 +1,12 @@
 # Trimer coverings of the BCC lattice: integer structure of the pair-move relations
 
-Status: 10 December 2026. Exact computer algebra on a synthetic lattice model; no measured data, not peer reviewed,
-AI-generated. Written and checked by one AI role (Claude); **not yet read by a second, independent role.**
-Treat the statement below as a computer-assisted claim awaiting review, not as an established theorem.
+Status: 11 December 2026. Exact computer algebra on a synthetic lattice model; no measured data, not peer reviewed,
+AI-generated. Written by one AI role (Claude). On 11 December a second AI model (Codex) read the argument once: it
+checked the algebra and one input by hand and **did not rerun the computations**; it found one wrong interpretation
+(corrected below) and one reporting bug in a script (fixed). Treat the statement as a computer-assisted claim, not as an
+established theorem. The paper draft containing it is in
+[`model-lab/papers/trimer-bcc-v0.3`](../../model-lab/papers/trimer-bcc-v0.3/README.md) (Proposition "integral structure
+and Smith factors").
 
 ## Setting
 
@@ -29,7 +33,10 @@ hexads cannot wrap; L ≤ 3 is excluded.
 
 What the ℤ/3 is: the two columns of Q are the site-incidence of the triangle types on the two sublattices. So, over Λ, a
 finite integer combination of triangles is a combination of pair moves exactly when it covers every site with net weight
-zero, and ℤ/3 is "sites on A minus sites on B, modulo 3". On the torus the three torsion classes are detected by the
+zero, and ℤ/3 is the total number of sites modulo 3 (every triangle has three sites). **Correction, 11 December 2026:**
+until then this sentence said "sites on A minus sites on B, modulo 3". That is wrong in the geometric site coordinates
+(a triangle with two A sites and one B site would have value 1); the difference form holds only in the coordinates of Q,
+which differ from the geometric ones by (a, b) ↦ (a, yz·b − a). The error was found by the second reading. On the torus the three torsion classes are detected by the
 three winding functionals (one per direction); a torsion class is a chain of triangles carrying one site once around the
 box.
 
@@ -50,6 +57,8 @@ L = 5 and the periodised control for L ≥ 7 take longer (tens of minutes).
 | Q is the site incidence | `python3 code/platzsymbole.py data/symbol_S.json` | 24 triangle types re-enumerated from the lattice; S·m_A = S·m_B = 0 in all 90 rows; q₁ = m_A, q₂ = yz·m_B − m_A |
 | Windings and the torsion | `python3 code/windungen.py 4,5,6` | the three winding functionals are conserved modulo 3 and, together with site functions and the constant, span the whole mod-3 kernel (dimension N + 3) for L = 4, 5, 6 |
 | Catalogue versus periodised symbol | `python3 code/bruecke.py data/symbol_S.json 3,4,5,6` | identical hexads and decomposition sets for L = 4, 5, 6 (4992, 9750, 16848 hexads); L = 3 has 108 wrapping hexads only in the catalogue |
+| Explicit winding elements for every L | `python3 code/windung_delta.py 4,5,6,7,8` | for each axis a chain δ_a of triangle differences with zero site content and zero coefficient sum; winding matrix w_a(δ_b) = 2·identity mod 3 for every L tested (added 11 Dec) |
+| Windings, further sizes | `python3 code/windungen.py 7,8` | conserved modulo 3; dimension N + 3 (689 and 1027) (added 11 Dec) |
 | Rank 6 by a second implementation | `python3 code/rang6_kontrolle.py P.pkl` | 6 |
 | Second route to "3 is the only prime" | `python3 code/ideal27_kontrolle.py data/symbol_S.json 11 150` | 972 = 2²·3⁵ in the ideal; unit ideal mod 2, not mod 3 |
 
@@ -61,11 +70,14 @@ quotient ring gives the torsion.
 
 ## Limits
 
-- One author role; no independent reading yet. The earlier, simpler guess (torsion as a direct summand) was refuted by
+- One author role. One reading by a second AI model (11 December), by hand and without rerunning any computation; the
+  winding elements δ_a were added after that reading and have not been read by anyone else. The earlier, simpler guess (torsion as a direct summand) was refuted by
   the rank in the second step (it would have required rank 12).
 - All scripts share the same definitions of triangles and hexads; no computation tests the definitions.
-- For box sides not divisible by 3, independence of the windings from the site functions is computed for L = 4 and 5
-  only, not proved in general.
+- Independence of the windings from the site functions now has an explicit argument for every L (the elements δ_a) and
+  is computed for L = 4 to 8. Conservation of the windings modulo 3 is proved in the paper for L ≥ 6 and only computed
+  for L = 4 and 5.
+- That the symbol file lists all hexad classes is taken from the paper's earlier inputs and is not rechecked here.
 - The mod-5 rank of the L = 5 catalogue did not finish within the time limit and is not reported.
 - Kinematics only: nothing here says which phase a quantum trimer model on this lattice is in.
 
@@ -79,3 +91,8 @@ winding per direction, and invariance under local moves.
 Update of 10 December, late evening: site-incidence identification, windings, the L = 4 catalogue link and a
 self-review of the proof were added (one step of the argument was made explicit; no error found). Still one author
 role, still no independent reading.
+
+Update of 11 December: second reading (see Status), correction of the ℤ/3 interpretation, fix of the summary line in
+part (d) of `code/beweis_struktur.py` (it could have reported success without all three axes; the recorded run was
+unaffected, rerun gives exponent 3 on each axis), the L = 4 comparison is now listed in the paper as a separate input,
+and the winding elements δ_a were added.

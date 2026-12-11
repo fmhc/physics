@@ -1,0 +1,178 @@
+
+\subsection*{Locality of hexads and realizability for all $L\in3\mathbb N$, $L\ge6$ (draft)}
+
+\paragraph{Metric, units and notation.} Raw coordinates are those of Section~\ref{sec:lattice}, in units of half the conventional
+cubic lattice constant $a_{\mathrm{cub}}$. Let $\Lambda_\infty=(2\Z)^3\sqcup(2\Z+1)^3\subset\Z^3$ be the infinite BCC lattice in these
+coordinates, $\pi_L\colon\Lambda_\infty\to\Lambda_L$ reduction modulo the raw period $2L$, and $\|u\|_\infty=\max_\mu|u_\mu|$ the
+maximum norm on the lift (not a graph distance). Allowed triangles and hexads of $\Lambda_\infty$ are defined as in
+Definitions~\ref{def:tri} and~\ref{def:hexad}. An allowed triangle has $\operatorname{diam}_\infty=2$ (that is, $a_{\mathrm{cub}}$).
+For $L\ge3$ every allowed triangle $t$ of $\Lambda_L$ has, for each prescribed preimage of one of its corners, exactly one
+\emph{compact lift} $\tilde t\subset\Lambda_\infty$ of diameter $2$: two candidate difference vectors in $[-2,2]^3$ differ by a
+vector in $[-4,4]^3$, while a nonzero period vector has a coordinate of modulus at least $2L\ge6$.
+Here $W=\operatorname{span}_{\GF}\{w_x,w_y,w_z\}\subseteq\GF^F$,
+$U=\operatorname{im}_{\GF}M^{\mathsf T}+\GF\one_F$, and
+$W(C)=(W_x(C),W_y(C),W_z(C))$ denotes the winding values of a covering.
+As elsewhere in this paper, $\spn M$ denotes the row space of $M$; in stacked matrices the functionals $w_a$ appear as rows,
+e.g.\ $[M;w_x^{\mathsf T};w_y^{\mathsf T};w_z^{\mathsf T}]$.
+
+\begin{lemma}[locality of hexads; analytic]\label{lem:local}
+Let $L\ge5$.
+\begin{enumerate}
+\item Every hexad $\tilde S$ of $\Lambda_\infty$ satisfies $\operatorname{diam}_\infty(\tilde S)\le6$.
+\item Let $S$ be a hexad of $\Lambda_L$ with decompositions $z_0,\dots,z_{k-1}$, $k\ge2$. There is a six-point set
+  $\tilde S\subset\Lambda_\infty$ with $\operatorname{diam}_\infty(\tilde S)\le6$ such that $\pi_L|_{\tilde S}$ is a bijection onto $S$
+  and the compact lift of every triangle of every decomposition $z_j$ lies in $\tilde S$; thus each $z_j$ lifts to a
+  decomposition of $\tilde S$. Such an $\tilde S$ is unique up to a common period vector in $(2L\Z)^3$.
+\item Conversely, $\pi_L$ maps every hexad of $\Lambda_\infty$ injectively onto a hexad of $\Lambda_L$ with the same decompositions.
+  Hence $\pi_L$ induces a bijection between the cell-translation classes of hexads of $\Lambda_\infty$ and those of $\Lambda_L$,
+  preserving $k$ and the set of decomposition pairs, and the cell-translation group acts freely on the hexads of $\Lambda_L$.
+\end{enumerate}
+In particular, for every $L\in3\mathbb N$, $L\ge6$, the hexads of $\Lambda_L$ are translates of the same local shapes as on
+$\Lambda_6$ and $\Lambda_9$; that is, the locality property~(V) of Section~\ref{sec:real} holds.
+\end{lemma}
+\begin{proof}
+Let $z_0=\{t_{0,1},t_{0,2}\}\ne z_1=\{t_{1,1},t_{1,2}\}$ be two decompositions of $S$. If $t_{1,1}$ were contained in one half of
+$z_0$, it would equal that half (both have three sites), and then $z_1=z_0$. Hence $t_{1,1}$ meets both $t_{0,1}$ and $t_{0,2}$;
+choose $u\in t_{1,1}\cap t_{0,1}$ and $v\in t_{1,1}\cap t_{0,2}$. Choose a compact lift $\tilde t_{0,1}$, let $\tilde u$ be the preimage
+of $u$ in it, let $\tilde t_{1,1}$ be the compact lift of $t_{1,1}$ through $\tilde u$, let $\tilde v$ be the preimage of $v$ in
+$\tilde t_{1,1}$, and let $\tilde t_{0,2}$ be the compact lift of $t_{0,2}$ through $\tilde v$. Put $\tilde S=\tilde t_{0,1}\cup\tilde t_{0,2}$.
+Any two of its points are joined by at most three segments of length at most $2$ in $\|\cdot\|_\infty$, so
+$\operatorname{diam}_\infty(\tilde S)\le6$; since the projections of $t_{0,1}$ and $t_{0,2}$ are disjoint, $|\tilde S|=6$ and
+$\pi_L|_{\tilde S}$ is a bijection onto $S$. The same argument on $\Lambda_\infty$ gives part~1.
+
+Let $t$ be any triangle of any decomposition of $S$, $x_1\in t$, $\tilde x_1$ its preimage in $\tilde S$, and $\tilde t$ the compact lift
+of $t$ through $\tilde x_1$. Every other corner $\tilde x_2$ of $\tilde t$ satisfies $\tilde x_2=\tilde y+2L\mathbf n$ with $\tilde y\in\tilde S$
+and $\mathbf n\in\Z^3$. If $\mathbf n\ne0$, then $2\ge\|\tilde x_2-\tilde x_1\|_\infty\ge2L-6$, which contradicts $2L-6>2$, i.e.\
+$2L>8$. Hence $\tilde t\subset\tilde S$. Conversely, a hexad of $\Lambda_\infty$ has diameter at most $6<2L$, so it projects
+injectively, its decompositions stay distinct, and additional decompositions on the torus are excluded by the same distance argument.
+
+Uniqueness: two such lifts through the same preimage of a corner of $t_{0,1}$ contain the same compact lift of $t_{0,1}$; the bridging
+triangle $t_{1,1}$, which meets both halves, then fixes the lift of a corner of $t_{0,2}$ and hence all of $\tilde t_{0,2}$. So two lifts
+differ only by a common period vector, independently of the choice of $z_0$; the same holds after a cell translation, which gives the
+bijection of cell-translation classes. If a cell translation with lift $v$ fixed a hexad of $\Lambda_L$, the unique simultaneous lift
+would give $\tilde S+v=\tilde S+p$ for a period vector $p$; since $\tilde S$ is finite, $v=p$, so the action is free.
+\end{proof}
+
+\begin{remark}[catalogue counts for $L\in3\mathbb N$, $L\ge6$]
+Lemma~\ref{lem:local} alone does not count shapes. Together with the computed catalogue on $\Lambda_6$ ($78$ cell-translation
+classes, $72$ with $k=2$ and $6$ with $k=4$) it gives, for every $L\in3\mathbb N$, $L\ge6$, exactly $78L^3=39N$ hexads,
+$90L^3=45N$ rows of $D_2$ and $108L^3=54N$ unordered decomposition pairs. The finite class count is a computed input. The order of
+the $k-1$ rows of $D_2$ still depends on the choice of $z_0$; only the local row space is determined.
+\end{remark}
+
+\begin{corollary}[realizability for all $L\in3\mathbb N$, $L\ge6$; computer-assisted]\label{cor:realall}
+For every $L\in3\mathbb N$ with $L\ge6$, the conclusion of Lemma~\ref{lem:real} holds on $\Lambda_L$. Consequently, over any field,
+a linear functional is invariant under every executable pair move on $\Lambda_L$ if and only if it lies in $\ker D_2$.
+The finite input consists of the 18 periodic witness coverings of
+$\Lambda_3$ used in the documented certificate: 35 coverings from a pool
+of 400 were examined before all classes were witnessed.
+Their periodic lifts contain a decomposed hexad of each of the $78$ cell-translation classes.
+\end{corollary}
+\begin{proof}
+(i) By the certificate, every local hexad shape occurs, with at least one of its decompositions, in a covering obtained by periodically
+lifting one of the listed $\Lambda_3$ coverings. (ii) Each triangle of a $\Lambda_3$ covering has a unique compact lift, so such a
+covering lifts to a covering of $\Lambda_\infty$ with raw period $6$ in every direction and descends to every $\Lambda_L$ with $3\mid L$;
+by Lemma~\ref{lem:local} the witnessed motif, including its triangles, is the corresponding local shape on $\Lambda_L$.
+(iii) Cell translations move the shape to every required position; for $L\ge6$ its six sites stay distinct, and the rest of the covering
+covers exactly the complement of the hexad. Any of its decompositions can therefore be inserted on these six sites, so every change
+$z_i\to z_j$ is executable in a suitable valid covering. (iv) Hence the row space of all executable pair moves equals the row space of
+$D_2$, over every field, as in the proof of Proposition~\ref{prop:exec}.
+\end{proof}
+
+\noindent\emph{Scope of Corollary~\ref{cor:realall} (must stay in text).} Only the equivalence ``executable linear invariants $=\ker D_2$''
+of Proposition~\ref{prop:exec} is extended to all $L\in3\mathbb N$, $L\ge6$. Its further reference to Theorems~\ref{thm:gf3}
+and~\ref{thm:q} remains tied to the sizes for which those theorems are stated. Neither $\ker_{\GF}D_2=U+W$ nor $\ker_\Q D_2=\spn_\Q M$
+follows from this corollary; with the local symbol below they are Corollaries~\ref{cor:kerUW} ($L\in3\mathbb N$, $L\ge6$) and~\ref{cor:kerQ}
+($L\ge4$), both computer-assisted; for $9\mid L$, in particular $27\mid L$, the present proof of the $\GF$ statement also uses
+Proposition~\ref{prop:gcm}. This does not imply reachability from a common covering or sector
+ergodicity; on $L=6,9$, frozen coverings already give disconnected states in a winding sector (Proposition~\ref{prop:frozen}).
+
+\begin{corollary}[winding conservation for $L\ge6$]\label{cor:wind}
+For every $L\ge6$ and every $a\in\{x,y,z\}$, every row of $D_2$ annihilates $w_a$ modulo $3$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:local}, both decompositions $z_i,z_j$ of a hexad lift into the same six-point set $\tilde S$. Evaluating each $w_a(t)$
+on the lift inside $\tilde S$ (allowed, since moving a whole compact lift by a period changes the floor sum by a multiple of $3$), the sum
+over the two triangles of either decomposition equals $\sum_{v\in\tilde S}\lfloor\tilde x_a(v)/(2L)\rfloor$, independently of the
+decomposition. The difference is therefore $0$ modulo $3$. No covering and no kernel completeness is used.
+\end{proof}
+
+\begin{remark}[$L=3$]
+On $\Lambda_3$ the windings are not conserved; an explicit pair move shows this. With $A_i=A(i,0,0)$, $B_i=B(i,0,0)$ (indices modulo $3$)
+and $S=\{A_0,A_1,A_2,B_0,B_1,B_2\}$, both $z_0=\{\{A_0,A_1,B_0\},\{B_1,B_2,A_2\}\}$ and $z_1=\{\{A_1,A_2,B_1\},\{B_2,B_0,A_0\}\}$ are
+allowed decompositions. All $x$ raw coordinates of $z_0$ lie in $[0,6)$, so its winding sum is $0$; in $z_1$ only the last triangle
+contributes, with compact lift $\{B(2,0,0),B(3,0,0),A(3,0,0)\}$ at $x$ raw coordinates $5,7,6$, giving $w_x=2\pmod3$. Cyclic exchange of
+the axes gives the corresponding examples for $w_y,w_z$. This is a check of one motif; no classification of all wrapping hexads on
+$\Lambda_3$ is claimed (compare the finite result in the Remark on $L=3$ in Section~\ref{sec:relations}).
+\end{remark}
+
+\begin{lemma}[ranks and dimensions of the known spaces]\label{lem:ranks}
+For every $L\ge3$: $\rk_\Q M=N$, $\rk_{\GF}M=N-1$ and $\dim_{\GF}U=N$. For every $L\in3\mathbb N$:
+$\rk_{\GF}[M;w_x^{\mathsf T};w_y^{\mathsf T};w_z^{\mathsf T}]=N+2$ and $\dim_{\GF}(U+W)=N+3$.
+\end{lemma}
+\begin{proof}
+Two triangles with the same axial edge and different apices give the column difference $e_b-e_{b'}$ of two apex sites; along all three
+axes these differences connect each sublattice, so the columns of $M$ span the two zero-sum spaces $V_A^0,V_B^0$ (dimension $L^3-1$ each).
+In the quotient by $V_A^0\oplus V_B^0$, given by the two sublattice sums, a triangle with an $A$-edge maps to $(2,1)$ and one with a
+$B$-edge to $(1,2)$; the determinant is $3$. This gives $\rk_\Q M=N$ and $\rk_{\GF}M=N-1$ with $\ker_{\GF}M^{\mathsf T}=\spn(\one_N)$.
+If $c^{\mathsf T}M=\alpha\one_F^{\mathsf T}$, then $c^{\mathsf T}(m_t-m_{t'})=\alpha-\alpha=0$ for the columns of two triangles with the same edge,
+so $c$ is constant on each sublattice, and evaluation on one triangle of each type gives $\alpha=2c_A+c_B=c_A+2c_B$, hence
+$2\alpha\equiv0$ and $\alpha=0$; so $\dim_{\GF}U=N$.
+
+Let $3\mid L$. For $s\in\{0,1\}$ and $m=0,\dots,L/3-1$ let $t^{(A)}_m(s)=\{A(3m+s),A(3m+s+1),B(3m+s)\}$ and
+$t^{(B)}_m(s)=\{B(3m+s+1),B(3m+s+2),A(3m+s+2)\}$ (all sites in the tube consisting of $A(i,0,0)$ and $B(i,0,0)$, first index modulo $L$),
+and $C_x(s)$ the sum of their indicator vectors. Both $C_x(0)$ and $C_x(1)$ cover the $2L$ sites of the tube exactly once, so
+$\delta_x=C_x(1)-C_x(0)$ satisfies $M\delta_x=0$ and $\one_F^{\mathsf T}\delta_x=0$, and $w_y^{\mathsf T}\delta_x=w_z^{\mathsf T}\delta_x=0$. All
+triangles of $C_x(0)$ have $x$ raw coordinates in $[0,2L)$. In $C_x(1)$ only the last triangle crosses the period: its compact lift is
+$\{B(L-1),B(L),A(L)\}$ with $x$ raw coordinates $2L-1,2L+1,2L$, which contributes $2$. Hence $w_x^{\mathsf T}\delta_x\equiv2$, and with
+the cyclic analogues $w_a^{\mathsf T}\delta_b\equiv2\,\delta_{ab}\pmod3$. Since $2I_3$ is invertible over $\GF$ and the $\delta_b$ annihilate
+$U$, the $w_a$ are independent modulo $U$, which gives $\dim(U+W)=N+3$ and $\rk[M;w_x^{\mathsf T};w_y^{\mathsf T};w_z^{\mathsf T}]=N+2$.
+\end{proof}
+
+\begin{corollary}[known part of the kernel for $L\in3\mathbb N$, $L\ge6$]\label{cor:incl}
+For every $L\in3\mathbb N$ with $L\ge6$: $U+W\subseteq\ker_{\GF}D_2$, and therefore $\rk_{\GF}D_2\le|F|-(N+3)=22L^3-3$.
+\end{corollary}
+\begin{proof}
+$D_2M^{\mathsf T}=0$ and $D_2\one=0$ by construction (Section~\ref{sec:relations}); $D_2w_a=0$ by Corollary~\ref{cor:wind}; the dimension is
+Lemma~\ref{lem:ranks}.
+\end{proof}
+\noindent The reverse inequality $\rk_{\GF}D_2\ge22L^3-3$, i.e.\ $\ker_{\GF}D_2=U+W$, is \emph{not} proved by these results alone.
+With the local symbol below it follows for every $L\in3\mathbb N$, $L\ge6$ (Corollary~\ref{cor:kerUW}, computer-assisted; for $9\mid L$,
+in particular $27\mid L$, via Proposition~\ref{prop:gcm}); the rational statement $\ker_\Q D_2=\spn_\Q M$ follows for $L\ge4$ (Corollary~\ref{cor:kerQ}, computer-assisted).
+Theorem~\ref{thm:gf3} itself keeps its stated sizes. None of the computed catalogue kernel dimensions enters that proof: $\dim_{\GF}\ker D_2=1461$
+for $L=9$ (formerly input (E4)) is now a control, and the value for $L=6$ and the separate $L=12$ result (Remark~\ref{rem:l12}) are not used there.
+
+\paragraph{Explicit tetrahedron rows.} Consider four-site sets consisting of an axial same-sublattice edge on $A$ and a perpendicular
+axial edge on $B$ such that all four $A$--$B$ pairs are nearest neighbours. For a positively oriented $A$-edge from $p$ to $p+2e_a$ the
+endpoints of the $B$-edge are $p+e_a-e_b+\sigma e_c$ and $p+e_a+e_b+\sigma e_c$, with $b\ne a$, remaining axis $c$ and $\sigma=\pm1$; three
+choices of $a$, two of $b$ and two of $\sigma$ give twelve types per conventional cell. All four points lie in a box of maximum-norm
+diameter $2$, and the four faces are allowed triangles (two with an $A$-edge, two with a $B$-edge).
+Let $\mathcal T_{\mathrm{exp}}$ be the four-site sets just defined, and let
+$T_{\mathrm{exp}}\in\{0,1\}^{\mathcal T_{\mathrm{exp}}\times F}$ have entry
+$1$ precisely when the triangle is a face of the four-site set.
+All statements below concern $T_{\mathrm{exp}}$.
+Its identification with the computational catalogue underlying the rows
+$T$ in Section~\ref{sec:relations} has not been checked here; the reported
+finite ranks do not establish that identification.
+No identification with the Delaunay tessellation is used or proved here.
+
+\begin{lemma}[identities for $T_{\mathrm{exp}}$]\label{lem:tetra}
+For every $L\ge3$: $T_{\mathrm{exp}}M^{\mathsf T}\equiv0$, $T_{\mathrm{exp}}w_a\equiv0$ $(a\in\{x,y,z\})$ and
+$T_{\mathrm{exp}}\one_F\equiv\one\ne0$ modulo $3$. Consequently
+$\rk_{\GF}[D_2;T_{\mathrm{exp}}]-\rk_{\GF}D_2=\rk_{\GF}\bigl(T_{\mathrm{exp}}|_{\ker D_2}\bigr)\ge1$.
+\end{lemma}
+\begin{proof}
+Each of the four corners lies in exactly three of the four faces, so over $\Z$ the product $T_{\mathrm{exp}}M^{\mathsf T}$ is three times the
+tetrahedron--site incidence and vanishes modulo $3$; there are four faces, so $T_{\mathrm{exp}}\one_F\equiv1$. The compact lift of a
+four-site set has diameter $2<2L$; evaluating each face on its lift inside it, each corner is counted three times in the floor sum, so
+$T_{\mathrm{exp}}w_a\equiv0$. Finally $\one_F\in\ker D_2$ and $T_{\mathrm{exp}}\one_F\ne0$.
+\end{proof}
+\begin{remark}[conditional consequences for $T_{\mathrm{exp}}$]
+If $\ker_{\GF}D_2=U+W$ for some $L\ge6$, then $\ker_{\GF}[D_2;T_{\mathrm{exp}}]=\spn(M,w_x,w_y,w_z)$ and the rank increases by exactly $1$.
+On $\Lambda_3$, where $\ker_{\GF}D_2=U$ (Section~\ref{sec:relations}), one gets $\ker_{\GF}[D_2;T_{\mathrm{exp}}]=\operatorname{im}M^{\mathsf T}$.
+Without the kernel equality, further unknown kernel directions of $D_2$ could have independent images under $T_{\mathrm{exp}}$; the identities
+above do not exclude this. By Corollary~\ref{cor:kerUW} (computer-assisted, under its inputs) the kernel equality holds for every
+$L\in3\mathbb N$, $L\ge6$; for these sizes therefore $\ker_{\GF}[D_2;T_{\mathrm{exp}}]=\spn(M,w_x,w_y,w_z)$ and the rank increases by
+exactly $1$. These statements concern $[D_2;T_{\mathrm{exp}}]$ only; the identification of $T_{\mathrm{exp}}$ with the rows $T$ of
+Section~\ref{sec:relations} remains open as stated above, and the finite rank results for those rows keep their own catalogue and provenance.
+\end{remark}

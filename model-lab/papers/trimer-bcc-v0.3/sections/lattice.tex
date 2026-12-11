@@ -1,0 +1,94 @@
+\section{Lattice and coverings}\label{sec:lattice}
+
+\paragraph{Lattice.} Use raw coordinates in units of half the cubic lattice constant.
+The BCC torus $\Lambda_L$ of linear size $L$ (in conventional cubic cells) has
+sites $A(i,j,k)=(2i,2j,2k)$ and $B(i,j,k)=(2i+1,2j+1,2k+1)$, all coordinates
+modulo $2L$; $N=|\Lambda_L|=2L^3$.
+Nearest neighbours (NN) differ by $(\pm1,\pm1,\pm1)$ (opposite sublattice);
+next-nearest neighbours (NNN) differ by $\pm2$ along one axis (same sublattice).
+
+\begin{definition}[Allowed triangles]\label{def:tri}
+An \emph{allowed triangle} is a set $\{p,p+2e_a,q\}$ where $p,p+2e_a$ are NNN along
+axis $a$ and $q$ is a common nearest neighbour of both, i.e.\ two NN bonds and one
+NNN (axis) bond.
+\end{definition}
+
+\begin{itemize}
+\item Counts (checked in code on $L=3,6,9$): $|F|=24L^3=12N$ allowed triangles,
+  each site lies in $36$ of them.
+\item For $L\ge6$, every 3-clique of the graph (NN $\cup$ axis NNN bonds) is an allowed
+  triangle, so coverings are $K_3$-factors of this graph: a clique containing both
+  sublattices has exactly one same-sublattice (axis) edge, and same-sublattice triangles do not
+  occur in the axial torus graph for $L\ge6$. At $L=3$ the torus graph has additional
+  wrapping axial 3-cliques (e.g.\ $A(0,0,0),A(1,0,0),A(2,0,0)$); there, coverings are perfect
+  matchings of the allowed-triangle hypergraph, not arbitrary $K_3$-factors.
+  \todo{eigene Ableitung, nicht maschinell gepr\"uft}
+\item The allowed triangles are expected to be the 2-faces of the Delaunay tessellation of BCC
+  (tetragonal disphenoid honeycomb). Consistent with this, the catalogue contains $12L^3$
+  tetrahedra, giving $4\cdot12L^3/2=24L^3$ faces; a count is not a geometric identification.
+  \todo{zu pr\"ufen: geometrischer Nachweis fehlt; Quelle nur Wikipedia/Klitzing [SZ]}
+\end{itemize}
+
+\begin{definition}[Coverings]
+A \emph{covering} $C$ is a set of allowed triangles partitioning $\Lambda_L$.
+Its occupation vector is $\one_C\in\{0,1\}^F$. Necessarily $3\mid N=2L^3$, i.e.\ $3\mid L$.
+\end{definition}
+\begin{itemize}
+\item Coverings exist for $L=3,6,9$ (explicit, machine-checked witnesses).
+\item Site-incidence matrix $M\in\{0,1\}^{N\times F}$, $M_{d,t}=1$ iff $d\in t$.
+  Every covering satisfies $M\one_C=\one_N$.
+\end{itemize}
+
+\paragraph{Six-site sets and pair moves.}
+\begin{definition}[Hexads and pair moves]\label{def:hexad}
+A six-site set $S$ is a \emph{hexad} if it admits $k\ge2$ decompositions
+$z_0,\dots,z_{k-1}$ into two disjoint allowed triangles. If a covering contains
+the two triangles of $z_i$, replacing them by those of $z_j$ is a \emph{pair move}.
+\end{definition}
+\begin{itemize}
+\item Catalogue counts (computed; counts and ranks agree between two codes where comparison
+  data are available; the $L=3$ decomposition multiplicities are additional diagnostics of the
+  second code):
+\end{itemize}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & $L=3$ & $L=6$ & $L=9$\\
+\midrule
+$N$ & 54 & 432 & 1\,458\\
+$|F|$ & 648 & 5\,184 & 17\,496\\
+hexads & 2\,214 & 16\,848 & 56\,862\\
+\quad $k=2$ / $k=3$ / $k=4$ & 1\,944 / 108 / 162 & 15\,552 / 0 / 1\,296 & 52\,488 / 0 / 4\,374\\
+rows of $D_2$, $\sum(k-1)$ & 2\,646 & 19\,440 & 65\,610\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item For $L=6,9$, the computed catalogue has $k\in\{2,4\}$, with $36N$ and $3N$ hexads,
+  respectively ($k=4$: octahedral motifs, Section~\ref{sec:oct}). For $L=12$, catalogue counts only are reported
+  separately in Remark~\ref{rem:l12}; the counts alone show no equality of shape classes, which follows instead for all $L\ge5$
+  from Lemma~\ref{lem:local}.
+  At $L=3$ there are wrapping hexads and $k=3$ occurs.
+\item Three orbits of hexads under the lattice symmetry group on $L=6,9$
+  (octahedra and two $k=2$ orbits).
+\end{itemize}
+
+\paragraph{Relation matrix.} For each hexad with decompositions $z_0,\dots,z_{k-1}$,
+$D_2$ has the $k-1$ rows $\one_{z_j}-\one_{z_0}$ (entries $+1,+1,-1,-1$). Their span
+equals the span of all pairwise differences. A linear functional $f\in K^F$
+(over a field $K$) \emph{annihilates all formal pair relations} iff $D_2 f=0$; the
+passage to moves that are actually executable in coverings is Proposition~\ref{prop:exec}.
+
+\paragraph{Winding functionals.} Choose for each triangle $t$ the compact lift used in the
+code: base point $p_0$ in the fundamental domain $[0,2L)^3$, the other two corners at
+raw distance $\le2$, giving lifted raw coordinates $\tilde x(v)$, $v\in t$. Define
+\[
+w_a(t)=\sum_{v\in t}\bigl\lfloor \tilde x_a(v)/(2L)\bigr\rfloor \pmod 3\in\{0,1,2\},\qquad
+W_a(C)=\sum_{t\in C}w_a(t)\pmod3 .
+\]
+This is a signed count of period crossings (e.g.\ a corner at $\tilde x_a=-1$ contributes
+$-1\equiv2$); translating the entire lift of $t$ by a torus period changes the sum by a
+multiple of three, so $w_a$ does not depend on the period chosen.
+The second implementation uses this convention; equality with the representative of the
+earlier implementation has not been established (only kernels and ranks agree).
+\todo{Abbildung der Schnittebenen erst aus gebundenen Daten}

@@ -1,0 +1,75 @@
+\section{Comparison with FCC}\label{sec:fcc}
+
+\noindent\emph{Provenance (draft note).} The quoted computations come from a bound, non-blind reproduction after
+rebinding. Following a formal stop, the project lead authorized one additional review round, accepted subject to textual
+conditions implemented before binding. All shared mathematical results agree with the earlier run. The geometry and rank
+modules are unchanged; the comparison program and launcher were revised.
+
+\paragraph{Model.} FCC torus with $L$ conventional cells per axis, $N=4L^3$; triangles
+are the equilateral nearest-neighbour triangles ($|F|=8N$, $24$ per site); pair moves are
+re-decompositions of six-site sets into two disjoint triangles, by exactly the same
+catalogue and rank code as for BCC (lattice-specific geometry and winding definitions).
+The minimal moves of Ref.~\cite{devakul2018} ($|C|=4$) are the loops around an octahedron and
+around two edge-sharing tetrahedra.
+\begin{itemize}
+\item Gate (passed on $L=3,6,9$): the hexads with $k=4$ are exactly the octahedra, those
+  with $k=2$ exactly the unions of two edge-sharing tetrahedra; no other $k$.
+\item Layer windings: for axis $a$ and layer $s\in\{0,\dots,2L-1\}$ (between raw layers $s$ and
+  $s+1$ modulo $2L$), $\tilde w_{a,s}(t)=+1$ ($-1$) if $t$ has two corners on the lower
+  (upper) of the two layers, else $0$; $6L$ of them. The winding of Ref.~\cite[Eq.~(5)]{devakul2018}
+  is $\tilde w_{a,0}\bmod3$.
+\end{itemize}
+
+\begin{proposition}[computer-assisted; $L=3,6,9$]\label{prop:fcc}
+On the FCC tori with $L\in\{3,6,9\}$ all $6L$ layer windings satisfy $D_2\tilde w_{a,s}=0$
+over $\Z$, and $\dim_\Q\spn_\Q(M,\tilde w)-N=6L-3$ exactly. This is a statement about formal
+linear functionals; no completeness of the rational kernel and no independent realizability of
+their values on hard coverings is claimed (no realizability lemma on FCC).
+\end{proposition}
+\begin{proof}[Certificate (sketch)]
+Write $x_a(d)\in\{0,\dots,2L-1\}$ for the integer raw coordinate of site $d$ along axis $a$.
+Lower bound: $\rk_p[M;\tilde w]-\rk_pM=6L-3$ with $\rk_pM=N$. Upper bound: for each axis,
+$\sum_{s=0}^{2L-1}(-1)^s\tilde w_{a,s}=\sum_d(-1)^{x_a(d)}M_d$ (an integer identity, valid across
+the seam because $2L$ is even), giving three independent relations modulo $\spn M$.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+FCC & $L=3$ & $L=6$ & $L=9$\\
+\midrule
+$N$; $|F|$ & 108; 864 & 864; 6\,912 & 2\,916; 23\,328\\
+hexads ($k=4$ / $k=2$) & 108 / 648 & 864 / 5\,184 & 2\,916 / 17\,496\\
+$\rk_p D_2$ & 729 & 5\,991 & 20\,325\\
+layer windings conserved over $\Z$ & 18/18 & 36/36 & 54/54\\
+rational dimensions of windings beyond $M$ (exact) & 15 & 33 & 51\\
+all rational invariants beyond $M$: certified interval & [24, 27] & [54, 57] & [84, 87]\\
+$\GF$: $\dim\ker D_2$; $\rk(U+W)$ & 135; 111 & 921; 867 & 3\,003; 2\,919\\
+\midrule
+BCC (same code) & $L=3$ & $L=6$ & $L=9$\\
+\midrule
+$N$; $|F|$ & 54; 648 & 432; 5\,184 & 1\,458; 17\,496\\
+$\rk_p D_2$ & 594 & 4\,752 & 16\,038\\
+rational invariants beyond $M$ & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reading (draft).}
+\begin{itemize}
+\item On FCC the minimal moves conserve integer layer windings (a known statement of
+  Ref.~\cite{devakul2018}, here reproduced with explicit ranks on commensurate tori); on BCC no
+  rational invariant beyond the covering rule survives, while $W\bmod3$ does (Theorem~\ref{thm:gf3}).
+\item On FCC the certified rational kernel exceeds the windings: at least $10L-6$ and at most
+  $10L-3$ dimensions beyond $M$ on $L=3,6,9$; whether a further diagnostic family
+  ($\{111\}$-layer quantities, added after inspection of $L=3$) already spans the rest is open
+  (certificate gap $\le 3$, actual rational rest between $0$ and $3$).
+\item Over $\GF$ the FCC pair-move kernel is \emph{not} $U+W$ (excess $10L-6$); with the
+  tetrahedron rows it is exactly $\spn(M,W)$. On BCC $L=6,9$ the pair-move kernel is already
+  $U+W$ (taken from Section~\ref{sec:relations}; the FCC run computes BCC only over $\Q$).
+\item Caveat: same rank and catalogue code, but lattice-specific geometry and winding
+  definitions. In the original run, $L=3$ was inspected during development and the outcome was read on $L=6,9$.
+  The rebound run is a non-blind reproduction on all three sizes.
+\item Open: which BCC move class (octahedral $k=4$ or $k=2$ hexads) is responsible for
+  breaking integer conservation (Section~\ref{sec:disc}, open problem~\ref{op:moveclass}).
+\end{itemize}

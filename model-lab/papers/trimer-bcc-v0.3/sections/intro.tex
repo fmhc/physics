@@ -1,0 +1,59 @@
+\section{Introduction}\label{sec:intro}
+
+\paragraph{Draft points.}
+\begin{itemize}
+\item Coverings of lattices by small tiles and their local moves: invariants of
+  tilings under local moves (tile invariants, tiling groups) in two dimensions
+  \cite{conwaylagarias1990,thurston1990,pak2000}; height functions and flip
+  connectivity in two dimensions \cite{kenyon2009,sheffield2002}; three-dimensional
+  domino tilings, whose flip/trit connectivity holds up to refinement \cite{freire2017}.
+  None of these two-dimensional results is transferred to the present three-dimensional torus.
+\item Statistical-mechanics background: the three-dimensional dimer models of
+  Ref.~\cite{hkms2003} provide a contrast between cubic and FCC lattices; quantum
+  versions are commonly written in the form of Ref.~\cite{rokhsarkivelson1988}.
+\item Triangle trimers in three dimensions: hard triangles on FCC
+  \cite{pms2007,devakul2018}. Ref.~\cite{devakul2018} shows that the minimal ($|C|=4$) loop
+  moves on FCC conserve a layer winding over the integers, and that larger moves
+  ($|C|=6$, and larger loops) remove this integer conservation, leaving a quantity
+  modulo~$3$; sufficiency of a small maximal move size for ergodicity is assumed there,
+  not proved.
+\item This paper: the BCC analogue, with triangles = one axis (next-nearest-neighbour)
+  bond plus a common nearest neighbour. Question: which linear functionals of the
+  occupation numbers are conserved by the minimal (pair) moves?
+\item Novelty statement (to be checked before any submission): \todo{zu pr\"ufen}
+  To our knowledge, based on the literature search available as of 3 November 2026,
+  triangle-trimer coverings of the BCC lattice have not been studied; the closest
+  analogue is FCC. An unsuccessful search is not a proof of novelty.
+\end{itemize}
+
+\paragraph{Main results (draft sentences).}
+\begin{enumerate}
+\item (Theorem~\ref{thm:gf3}) Over $\GF$, on $L=6,9$, the linear functionals annihilating
+  all formal pair relations are exactly $\spn(M,\one,w_x,w_y,w_z)$.
+\item (Theorem~\ref{thm:q}) Over $\Q$, on $L=3,6,9$, they are exactly the site
+  functions $\spn_\Q M$.
+\item (Corollaries~\ref{cor:HT}, \ref{cor:kerQ} and~\ref{cor:kerUW}; computer-assisted) A local symbol of the pair relations,
+  analytic lemmas and finite exact certificates give $\dim_\Q\ker D_2=2L^3$ and $\dim_{\GF}\ker D_2=2L^3+3$ for every $L\ge4$;
+  for $9\mid L$, in particular $27\mid L$, the present proof of the $\GF$ statement also uses results on generalized Cohen--Macaulay
+  modules from the literature (Proposition~\ref{prop:gcm}); for $9\nmid L$ the finite inputs suffice. With
+  the rank lemmas this yields $\ker_\Q D_2=\spn_\Q M$ for $L\ge4$ and
+  $\ker_{\GF}D_2=\spn(M,\one,w_x,w_y,w_z)$ for $L\in3\mathbb N$, $L\ge6$. $L\le3$ is
+  excluded for the catalogue, the three $\GF$ directions beyond $U$ are not identified for $3\nmid L$, and only the three-dimensional
+  lattice is treated.
+\item (Lemma~\ref{lem:real}) On $L=6,9$, each formal decomposition pair of each
+  six-site set occurs as an executable move in some valid covering; hence the
+  statements hold for executable moves on these sizes.
+\item (Section~\ref{sec:fcc}) With the same rank and catalogue code, on FCC the $6L$ layer
+  windings are conserved over $\Z$ and span a $(6L-3)$-dimensional rational quotient modulo
+  the site-function row space, for $L=3,6,9$. This is a statement about formal linear
+  functionals; no completeness or independent realizability of their values on hard
+  coverings is claimed.
+\item (Section~\ref{sec:frag}, preliminary) Pair moves are not sector-ergodic on $L=6,9$; in thin
+  tubes each $W_x$ sector splits into thousands of components. For the cross-section $2\times2$ a
+  tube group, built as for three-dimensional domino tilings of cylinders \cite{saldanha2021}, is
+  non-abelian (certified by finite-field homology of cyclic covers), and, within each $W_x$ sector, its seam
+  classes separate all non-trivial components. Freeness of this group and exponential growth are conjectures.
+\end{enumerate}
+Statements 1, 2 and 4--6 are finite computations on the stated tori or tubes. Statement 3 is proved for all sizes stated there;
+its finite inputs are computer-assisted certificates, it uses cited results from commutative algebra as stated in the literature, and all
+computations share the model definitions.

@@ -1,0 +1,58 @@
+\section{Discussion and open problems}\label{sec:disc}
+
+\paragraph{Summary (draft).} On BCC triangle-trimer coverings, the formal pair relations admit no
+rational linear invariant beyond the site functions ($L=3,6,9$); over $\GF$ the kernel modulo $U$
+is spanned by three winding classes ($L=6,9$), and on $L=6,9$ these statements hold for executable
+moves. On FCC the analogous minimal moves conserve integer layer windings (see Status for provenance).
+The computed kernel classifications and counts concern the stated finite tori; in addition, locality of hexads is proved for all
+$L\ge5$ (Lemma~\ref{lem:local}) and realizability for all $L\in3\mathbb N$, $L\ge6$, follows with finite periodic witnesses
+(Corollary~\ref{cor:realall}). Via a local symbol with finite exact certificates, the rational kernel statement extends to all
+$L\ge4$ and the $\GF$ kernel statement to all $L\in3\mathbb N$, $L\ge6$ (Corollaries~\ref{cor:kerQ},
+\ref{cor:kerUW}; computer-assisted; for $9\mid L$, in particular $27\mid L$, the present proof goes via Proposition~\ref{prop:gcm},
+which also uses cited results on generalized Cohen--Macaulay modules; for $9\nmid L$ the finite inputs (E2), (E3$'$) suffice).
+On BCC, the $\GF$ ranks for $L=6,9$ were reproduced by two
+separately written implementations, and a realizability lemma applies on $L=6,9$. The formal $L=12$ result has
+separate, single-implementation provenance (Remark~\ref{rem:l12}). The FCC claims
+concern formal linear functionals; no FCC realizability lemma is asserted. No classification of nonlinear invariants or other
+coefficient rings is given, and for $3\nmid L$ the three $\GF$ kernel directions beyond $U$ are not identified.
+Linear invariants do not
+control connectivity: pair moves fragment strongly in thin tubes (Section~\ref{sec:frag}, preliminary).
+
+\paragraph{Open problems.}
+\begin{enumerate}
+\item \textbf{Remaining directions and checks.} For $3\nmid L$, identify the three $\GF$ kernel directions beyond $U$. Check the
+  definitions of triangles, hexads and $D_2$ independently of the readings shared by all computations used so far. Sizes with
+  $v_3(L)\ge3$ are covered by Proposition~\ref{prop:gcm}, which rests on the finite inputs and on cited literature results used as
+  stated there; a structural description of the relation module beyond these lengths is not attempted (Section~\ref{sec:real}).
+\item \textbf{Realizability for all $L$ (settled for $L\in3\mathbb N$, $L\ge6$).} The locality property (V) is proved in
+  Lemma~\ref{lem:local}; with the finite list of periodic $\Lambda_3$ witnesses, Corollary~\ref{cor:realall} gives the realizability
+  lemma and the equivalence ``executable linear invariants $=\ker D_2$'' for all these sizes.
+  This does not imply reachability from a common covering or sector
+  ergodicity. On $L=6,9$, frozen coverings already give disconnected
+  states in a winding sector (Proposition~\ref{prop:frozen}). The remaining
+  fragmentation questions are listed in Problem~3; the remaining kernel
+  questions are Problem~1.
+\item \textbf{Fragmentation beyond thin tubes} (replaces the former open problem ``ergodicity'';
+  preliminary, see Section~\ref{sec:frag}). Pair moves are not sector-ergodic on $L=6,9$ (frozen row
+  coverings, Proposition~\ref{prop:frozen}), and in thin tubes every $W_x$ sector splits into thousands of
+  components, with seam classes of a non-abelian tube group separating all non-trivial ones within each $W_x$ sector
+  (Propositions~\ref{prop:tubes},~\ref{prop:separation}, Theorem~\ref{thm:nonabelian}). Open: the trend with the
+  thickness of the cross-section beyond the single step $2\times2\to3\times2$; whether the tube group is free; the volume limit, including non-trivial
+  components on $\Lambda_6$ and $\Lambda_9$; the effect of moves larger than pair moves.
+\item \textbf{Classical data for $L=6$--$12$.} Entropy per site, sector weights, fraction of frozen
+  coverings, largest flip component, using a sector-ergodic sampler; a pair-move sampler is not
+  sector-ergodic (Section~\ref{sec:frag}), so $W$-neutral moves beyond pair moves are needed.
+\item\label{op:moveclass} \textbf{Which move class breaks integer conservation on BCC?} Rank tests with one move class at a time.
+\item \textbf{FCC rational kernel.} Close the certificate gap $\le3$ on FCC (Section~\ref{sec:fcc}).
+\item \textbf{Packing.} Exact $\rho_{\max}$ (upper bound, e.g.\ by an LP/ILP dual on $L=6$).
+\end{enumerate}
+
+\paragraph{Outlook (one sentence, explicitly open).} Whether the mod-3 sector structure has a
+counterpart in a quantum (Rokhsar--Kivelson-type) version of the model on BCC is not addressed
+here and remains open.
+
+\paragraph{Data and code availability (draft).} Exact ranks and witnesses are stored in
+compressed run archives bound by SHA-256 manifests; these archives are not public at the time of this draft. The scripts and the
+local symbol used for Proposition~\ref{prop:smithall} are public at
+\url{https://github.com/fmhc/physics/tree/main/reproducibility/trimer-smith-20261210}.
+\todo{vor jeder Ver\"offentlichung: Code und Daten in \"offentlich zug\"angliche Form bringen; nicht Teil dieses Auftrags}

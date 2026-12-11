@@ -1,0 +1,378 @@
+\section{Fragmentation of pair moves and the tube group}\label{sec:frag}
+
+\noindent\emph{Status (draft note).} Preliminary. The results of this section are exact enumerations and
+finite-field homology computations in the model of Section~\ref{sec:lattice}, restricted to thin tubes,
+frozen-covering witnesses on the tori $\Lambda_6,\Lambda_9$, and a separate move-set comparison on a
+$2\times3\times2$ torus; comparisons of classes through hashes are probabilistic (see below). They come from four
+separate computations: (i) torus controls and tube statistics, (ii) the tube group for the BCC cross-section
+$2\times2$, (iii) FCC tubes, (iv) the BCC cross-section $3\times2$. Computations (i), (ii) and (iii) were each checked
+against their run records by two independent readers, and (iv) by one. The statements about the literature were
+checked against the abstracts of the cited works by two readers; the parts that rest on full texts are named in
+Section~\ref{sec:fraglit}. The remaining checks are pending.
+Sections~\ref{sec:relations}--\ref{sec:real} concern linear invariants; this section concerns connectivity under
+pair moves.
+
+\subsection{Pair moves are not ergodic within a fixed winding sector on \texorpdfstring{$L=6,9$}{L=6,9}}
+
+For an axis $a$ and $s\in\{0,1,2\}$ let $F^s_a$ be the \emph{row covering}: write cells along $a$ as $n$ and the
+transverse cell coordinates as $r$; for every $r$ and every $n\equiv s\pmod3$ it contains the triangles
+$\{A(n,r),A(n+1,r),B(n,r)\}$ and $\{B(n+1,r),B(n+2,r),A(n+2,r)\}$. It is a covering for $L\in3\mathbb N$, $L\ge6$.
+
+\begin{proposition}[computer-assisted; $L=6,9$]\label{prop:frozen}
+For $L\in\{6,9\}$ the nine coverings $F^s_a$ are valid, admit no pair move, and have $W=(0,0,0)$.
+Since every pair move preserves $W$ on these tori (Section~\ref{sec:relations}), the coverings with
+$W=(0,0,0)$ are not connected by pair moves.
+\end{proposition}
+\noindent This excludes sector ergodicity of pair moves on $L=6,9$, but only through frozen coverings. Whether
+two \emph{non-trivial} components share a sector of $\Lambda_6$ or $\Lambda_9$ is open. On $L=3$ the question is not
+meaningful in this form, because hexads that wrap around the torus change $W$.
+
+\begin{remark}[wrapping hexads on a small torus]
+On the periodic $2\times3\times2$ box ($24$ sites, $4\,275\,648$ coverings), all hexads of the box together
+connect all coverings, whereas the $1\,296$ pair moves that are translates of bulk hexads conserve $W_y$ and
+split the coverings into $244\,617$ components ($81\,539$ in each of the three $W_y$ sectors, the largest
+holding $2.5\%$ of its sector). Connectivity on very small tori can therefore come from hexads that wrap
+around the torus. This is a combinatorial comparison of two move sets, not a spectral or phase statement;
+properties of quantum models on this small torus whose moves include the wrapping hexads need not carry over to
+the local bulk model.
+\end{remark}
+
+\subsection{Thin tubes}
+
+\begin{definition}[Tubes]\label{def:tube}
+For $L_x\ge3$ and $a,b\ge1$, the tube $R(L_x;a\times b)$ consists of the sites $A(i,j,k)$, $B(i,j,k)$ with
+$0\le i<L_x$, $0\le j<a$, $0\le k<b$ (raw coordinates as in Section~\ref{sec:lattice}), periodic along $x$ with
+raw period $2L_x$ and open along $y$ and $z$; $N=2L_xab$. Triangles are defined as in
+Section~\ref{sec:lattice}, with bonds wrapping only along $x$. Pair moves in a tube are \emph{bulk-local}: they are
+the images, under the periodic identification along $x$, of hexads of the infinite lattice lying in the slab
+$0\le j<a$, $0\le k<b$, with the decompositions of the bulk hexad, provided the six image sites are distinct. The winding $W_x$ is defined as in
+Section~\ref{sec:lattice} with period $2L_x$. The \emph{flip graph} has the coverings as vertices and pair moves
+as edges; a component is \emph{isolated} (frozen) if it has one element and \emph{non-trivial} otherwise.
+\end{definition}
+
+For the three tubes below, the set of all pair moves of the tube (all unordered pairs of distinct decompositions of
+six-site sets of the tube) coincides with the bulk-local set, and every pair move conserves $W_x$ (checked move by move), so the
+flip graph splits along the three $W_x$ sectors. On shorter tubes the two sets differ: $R(3;2\times2)$ has $273$ pair
+moves in total against $246$ bulk-local ones, and $27$ of the former change $W_x$. Such wrapping moves are excluded
+throughout. The value of $W_x$ depends on the position of the seam; another choice only renames the sectors.
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{lrrr}
+\toprule
+ & $R(6;2\times2)$ & $R(4;3\times2)$ & $R(9;2\times2)$\\
+\midrule
+sites $N$; triangles & 48; 252 & 48; 296 & 72; 378\\
+hexads ($k=2$ / $k=4$); pair moves & 312 (276 / 36); 492 & 472 (424 / 48); 712 & 468 (414 / 54); 738\\
+coverings $Z$ & 61\,701 & 860\,616 & 8\,254\,059\\
+components & 18\,177 & 207\,004 & 1\,441\,272\\
+isolated (fraction of $Z$) & 6\,843 (11.1\%) & 57\,060 (6.6\%) & 333\,915 (4.0\%)\\
+mean degree & 2.06 & 2.42 & 2.90\\
+\midrule
+per $W_x$ sector: coverings & 20\,567 & 291\,252 / 284\,682 & 2\,751\,353\\
+\quad components & 6\,059 & 70\,032 / 68\,486 & 480\,424\\
+\quad non-trivial components & 3\,778 & 50\,120 / 49\,912 & 369\,119\\
+\quad largest component (fraction) & 119 (0.58\%) & 255 (0.088\%) / 96 (0.034\%) & 1\,298 (0.047\%)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}[computer-assisted; three tubes]\label{prop:tubes}
+In each of $R(6;2\times2)$, $R(4;3\times2)$ and $R(9;2\times2)$, every $W_x$ sector contains thousands to hundreds of
+thousands of non-trivial pair-move components, and no component holds more than $0.6\%$ of its sector.
+\end{proposition}
+\noindent There is no giant component: the largest component has at most $1\,298$ elements, against sectors of
+$2\times10^4$ to $2.8\times10^6$ coverings. For $R(4;3\times2)$ the two per-sector values refer to $W_x=0$ and to each
+of $W_x=1,2$; in the other two tubes the three sectors have identical statistics.
+From $L_x=6$ to $L_x=9$ at cross-section $2\times2$ the isolated fraction drops from $11.1\%$ to $4.0\%$ and the
+share of the largest component from $0.58\%$ to $0.047\%$. These are two lengths of one cross-section; no
+scaling law is inferred.
+\textbf{Hypothesis:} at fixed cross-section the number of components per sector grows exponentially in $L_x$ and the
+largest component is an exponentially small fraction of its sector.
+Two candidate invariants fixed in advance, the integer lift of $W_x$ and the numbers of triangles per axis
+direction, are not constant on components. For $R(4;3\times2)$ a complete characterisation is not known. The
+fingerprints of the analogous seam classes for the cross-section $3\times2$ (computation (iv); fingerprints are
+defined below) separate its components only partially: in the sectors $W_x=0,1,2$ the $70\,032$, $68\,486$ and
+$68\,486$ components fall into $24\,913$, $26\,375$ and $26\,409$ fingerprint blocks, and $8\,424$, $9\,454$ and
+$9\,614$ of the non-trivial components have a fingerprint not shared with another component of their sector. Block
+counts are lower bounds for the numbers of distinct classes. For the cross-section $2\times2$ see the seam classes below.
+
+\subsection{The tube group \texorpdfstring{$G_Q$}{G\_Q} for the cross-section \texorpdfstring{$Q=2\times2$}{Q = 2x2}}
+
+\paragraph{Slices, floors and plugs.} Let $Q=2\times2$ and $S_i=A(i,\cdot,\cdot)\cup B(i,\cdot,\cdot)$ (eight sites).
+Every triangle $t$ of the tube satisfies $t\subset S_i\cup S_{i+1}$ (indices modulo $L_x$) and $t\cap S_i\ne\emptyset$ for exactly
+one $i$, its \emph{anchor} ($L_x\ge3$). The \emph{floor} $f_i$ of a covering is the set of its triangles with anchor $i$, and the
+\emph{plug} $\pi_i\subseteq S_{i+1}$ is the set of sites of $S_{i+1}$ covered by $f_i$. Then $f_i$ covers exactly
+$S_i\setminus\pi_{i-1}$ and $\pi_i$, and we read it as a directed edge $\pi_{i-1}\to\pi_i$ of the \emph{plug graph} (plugs of all
+slices identified by translation along $x$). A covering of $R(L_x;Q)$ is the same as a closed directed path
+$(f_0,\dots,f_{L_x-1})$ of length $L_x$, so the number of coverings is $\operatorname{tr}T^{L_x}$ for the transfer matrix $T$ of the
+plug graph. Closed paths use only edges inside non-trivial strongly connected components; there is exactly one,
+with $93$ plugs and $447$ floors (the \emph{core}).
+
+\begin{lemma}\label{lem:window}
+For $L_x\ge3$, a bulk-local pair move changes at most two consecutive floors.
+\end{lemma}
+\begin{proof}
+A bulk-local move is the image of a move on a hexad of the infinite lattice, whose slices carry integer indices; anchors
+below refer to this lift, and for $L_x\ge3$ the anchor in the tube is the lifted anchor modulo $L_x$. It suffices to show
+that the four triangles have at most two lifted anchors $a,a+1$. Let $D\ne D'$ be the two decompositions of the hexad, let $a$ be the smallest anchor among their four
+triangles, and suppose some triangle $t_b$ has anchor $b\ge a+2$. Let $E\in\{D,D'\}$ be the
+decomposition not containing $t_b$. A site of $S_a$ covered by the hexad is covered in $E$ by a triangle with
+anchor $a$, which lies in $S_a\cup S_{a+1}$ and therefore misses $t_b\subset S_b\cup S_{b+1}$. The other triangle of $E$ thus
+contains all three sites of $t_b$ and equals $t_b$, so $D$ and $D'$ share a triangle, which is impossible for
+two different decompositions of a six-site set.
+\end{proof}
+\noindent The restriction is needed: on $R(3;2\times2)$ a wrapping pair move can change all three floors.
+
+\begin{definition}[Tube complex and tube group]
+Each bulk-local pair move, together with each admissible completion of the affected floors, gives a 2-cell attached to the
+core: a \emph{bigon} if it changes one floor and a \emph{square} if it changes two consecutive floors (the outer
+plugs stay fixed). Let $K$ be the core with these 2-cells, and $G_Q:=\pi_1(K,\emptyset)$, based at the empty plug.
+\end{definition}
+Since $|S_i|=8$ and $f_i$ covers $8-|\pi_{i-1}|+|\pi_i|\equiv0\pmod3$ sites, $|\pi_i|\equiv|\pi_{i-1}|+1\pmod3$. A
+potential on the plugs then defines a surjective homomorphism $\chi\colon G_Q\to\Z$ with $\chi=L_x/3$ on the closed path
+of every covering; the divisor $3$ (the period) follows from this grading together with the $3$-periodic row covering,
+and the computation gives the same value.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+$G_Q$, $Q=2\times2$ (computed from $R(9;2\times2)$) & \\
+\midrule
+relative triangle types per anchor & 42\\
+floors from all 256 plugs; core plugs / core floors & 777; 93 / 447\\
+relative pair moves per slice (changing 1 / 2 / 3 floors) & 30 / 52 / 0\\
+2-cells (bigons / squares) & 472 (20 / 452)\\
+floor classes after merging bigons & 430\\
+generators ($430-93+1$); relations & 338; 452\\
+rank of the relations over $\mathbb F_p$, $p\in\{2,3,1\,000\,003\}$ & 239\\
+$\dim H_1(K;\mathbb F_p)$ & 99\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The full presentation ($338$ generators, $452$ square relations) is stored with the run records in machine-readable form.
+
+Let $C^{(m)}$ be the connected $m$-fold cyclic cover of $K$ belonging to $\ker(\chi\bmod m)$.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$m$ & 1 & 2 & 3 & 4\\
+\midrule
+$\dim H_1(C^{(m)};\mathbb F_p)$, $p\in\{2,3,1\,000\,003\}$ & 99 & 197 & 295 & 393\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[computer-assisted; $Q=2\times2$]\label{thm:nonabelian}
+$G_Q$ is non-abelian.
+\end{theorem}
+\begin{proof}[Certificate]
+Let $G=G_Q$, $H=\ker(G\to\Z/m)$ with $\chi\bmod m$, and $p\nmid m$. Then $H_1(C^{(m)};\mathbb F_p)\cong H^{\mathrm{ab}}\otimes\mathbb F_p$. If $G$
+were abelian, then $H^{\mathrm{ab}}=H$, and tensoring $0\to H\to G\to\Z/m\to0$ with $\mathbb F_p$ would stay exact
+($\operatorname{Tor}(\Z/m,\mathbb F_p)=0=\Z/m\otimes\mathbb F_p$), so $\dim H_1(C^{(m)};\mathbb F_p)=\dim H_1(K;\mathbb F_p)$. The
+computation gives $197\ne99$ for $(m,p)=(2,3)$ (and likewise for $(2,1\,000\,003)$, $(3,2)$, $(3,1\,000\,003)$, $(4,3)$, $(4,1\,000\,003)$).
+The ranks are obtained by exact sparse elimination over $\mathbb F_p$. As checks, a few random elements of each computed
+null space were verified to annihilate all relations (a one-sided Monte Carlo test that the computed null space lies in
+the true one), and for $m=1$, $p=1\,000\,003$ the dense rank of a random compression of the relation matrix, a lower bound,
+also gives $239$. These checks guard against implementation errors; they are not an independently verified basis
+certificate, and the result depends on the correct construction of the complex.
+\end{proof}
+
+\begin{remark}[freeness: conjecture]
+The values $\dim H_1(C^{(m)};\mathbb F_p)=98m+1$ for $m=1,\dots,4$ and three primes are exactly the Schreier formula
+$(r-1)m+1$ for index-$m$ subgroups of a free group of rank $r=99$.
+\textbf{Conjecture:} $G_Q$ is free of rank $99$. The same Betti numbers can also arise for non-free groups; a Tietze
+reduction of the stored presentation has not been carried out. A surjection of $G_Q$ onto a free group of rank two
+would imply exponential growth; exponential growth of $G_Q$ is therefore a hypothesis here, not a result.
+\end{remark}
+
+\paragraph{Cross-section $3\times2$ (computation (iv)).} For $Q=3\times2$ the core of the plug graph has three
+non-trivial strongly connected components, each of period $1$. For each component $s$, attaching the admissible
+pair-move 2-cells gives a complex $K_s$; let $C_s^{(m)}$ be its connected cyclic cover defined by $\chi_s$ modulo $m$.
+For $m=1,\dots,4$ and $p\in\{2,3,1\,000\,003\}$, $\dim H_1(C_s^{(m)};\mathbb F_p)=a_s\,m+1$, with $a_s=331$, $335$ and
+$311$ for the three components. The criterion of Theorem~\ref{thm:nonabelian} shows that each $\pi_1(K_s)$ is
+non-abelian. Here no dense rank check was made, so the ranks rest
+on the sparse elimination and the null-space test alone. At $L_x=3$ the component exponent
+$\varphi=\ln(\text{number of components})/\ln Z$ rises from $0.838$ ($2\times2$) to $0.867$ ($3\times2$), an increase
+exceeding $0.02$. Both the choice of $\varphi$ as the outcome metric and this threshold were fixed before the new runs,
+informed by previously archived values. This is a single cross-section step; the comparison using the longest
+enumerated tube of each cross-section is inconclusive. For $3\times3$ the computation, as
+implemented, exceeded its memory limit; trend, separation and group are open there. (The $3\times3$ transfer-matrix values
+in Appendix~\ref{app:tubes} come from a separate computation without pair moves and do not address these questions.)
+
+\subsection{Separation of components by seam classes}
+In this subsection we return to the BCC cross-section $Q=2\times2$.
+
+The closed path of a covering of $R(L_x;Q)$ lifts to the cover $C^{(m)}$ with $m=L_x/3$, starting on a sheet fixed by
+the level of the seam plug $\pi_{L_x-1}$; for this $m$ the lift is closed. Its class in $H_1(C^{(m)};\mathbb F_p)$ is the
+\emph{seam class}. A pair move acts on the path as a level-preserving homotopy, also across the seam, so seam
+classes are constant on components. For comparison, the \emph{abelian class} is the class in $H_1(K;\mathbb F_p)$
+($m=1$), and the \emph{free class} is the seam class minimised over the $m$ deck transformations.
+Classes are compared through random cocycle projections combined into hashes (\emph{fingerprints}), for
+$p\in\{2,3,1\,000\,003\}$. Different fingerprints certify different classes; this direction is deterministic. Equal
+fingerprints indicate equality in all computed quotients only probabilistically: the collision probability is
+estimated at about $2^{-60}$ per pair under the random projection, which is not a global error bound for the fixed run.
+Counts of fingerprints below are therefore counts of fingerprint blocks, i.e.\ lower bounds for the numbers of distinct
+classes, not exactly decided classes.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+per $W_x$ sector (all three sectors identical) & $R(6;2\times2)$, $m=2$ & $R(9;2\times2)$, $m=3$\\
+\midrule
+components & 6\,059 & 480\,424\\
+distinct seam fingerprints & 6\,041 & 480\,358\\
+non-trivial comp.\ / their seam fingerprints & 3\,778 / 3\,778 & 369\,119 / 369\,119\\
+seam-fingerprint blocks of two comp. & 18 & 66\\
+distinct abelian fingerprints ($m=1$); unshared & 3\,029; 67 & 145\,826; 67\\
+distinct free fingerprints; unshared & 3\,057; 67 & 160\,168; 67\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}[computer-assisted; $R(6;2\times2)$, $R(9;2\times2)$]\label{prop:separation}
+Seam classes are constant on pair-move components. Within each fixed $W_x$ sector, the seam fingerprints separate every
+non-trivial component from every other component of that sector; each of the $18$ (resp.\ $66$) fingerprint blocks per
+sector that contain two components consists of two isolated coverings. Across sectors, the pair ($W_x$, seam fingerprint)
+separates every non-trivial component from every other component.
+\end{proposition}
+\noindent Equality of two seam classes is not decided, neither in homology (equal fingerprints) nor in $G_Q$ (no word
+problem is solved), so the two components of a block may have different classes. Conversely, equal classes would not
+imply equal components: unlike the domino setting
+discussed below, tubes have fixed length and paths are directed, so equal class is necessary, not sufficient, for
+lying in the same component. The abelian and free fingerprints take only about half ($L_x=6$) or a third ($L_x=9$) as
+many distinct values as there are components, and only $67$ components per sector have an abelian (or free) fingerprint
+not shared with another component of the sector; the difference to the seam fingerprints comes from fixing the
+starting sheet at the seam.
+
+\begin{remark}[$W$ is a seam marker, not an abelian image]
+For every covering of both tubes, $W_x\equiv|\pi_{L_x-1}|\pmod3$, the size of the seam plug. Translation by one slice
+rotates the path, keeps its free class and shifts $W_x$ by one modulo $3$ (the sign depends on the direction of the
+translation); accordingly every abelian fingerprint occurs in all three
+$W_x$ sectors ($3\,029/3\,029$ and $145\,826/145\,826$). Thus $W_x\bmod3$ is not a function of the abelianisation of
+$G_Q$; it records the position of the path relative to the seam. It is nevertheless an invariant of the pair moves
+considered here; being a seam marker does not mean that it can change within a component.
+\end{remark}
+
+\subsection{Comparison with FCC tubes}
+
+The FCC tube $R^{\mathrm{FCC}}(L_x;a\times b)$ is the same box of cubic cells (periodic along $x$, open along $y,z$) with the
+FCC sites, nearest-neighbour triangles and pair moves of Section~\ref{sec:fcc} (octahedra with $k=4$ and pairs of
+edge-sharing tetrahedra with $k=2$). A slice is one cubic cell ($16$ sites for $2\times2$, $8$ for $2\times1$); floors,
+plugs, 2-cells and covers are built by the same code. The FCC driver reproduces the BCC $2\times2$ complex, its
+homology for $m=1,\dots,4$ at the three primes, and the $R(6;2\times2)$ component and fingerprint statistics, using the
+shared homology code; the other BCC values above were not recomputed there.
+
+\begin{center}
+\small%
+\begin{tabular}{lrrr}
+\toprule
+ & BCC $2\times2$ & FCC $2\times2$ & FCC $2\times1$\\
+\midrule
+relative triangle types per anchor & 42 & 72 & 24\\
+floors; core plugs / core floors & 777; 93 / 447 & 8\,820; 256 / 8\,820 & 56; 16 / 56\\
+period & 3 & 3 & 3\\
+2-cells (bigons / squares) & 472 (20 / 452) & 52\,312 (4\,508 / 47\,804) & 44 (16 / 28)\\
+generators; relations; rank over $\mathbb F_p$ & 338; 452; 239 & 4\,898; 22\,692; 3\,239 & 26; 20; 13\\
+$\dim H_1(C^{(m)};\mathbb F_p)$, $m=1,2,3,4$ & 99, 197, 295, 393 & 1\,659, 3\,317, 4\,975, 6\,633 & 13, 25, 37, 49\\
+form & $98m+1$ & $1\,658m+1$ & $12m+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}[computer-assisted; FCC, $Q=2\times2$ and $2\times1$]
+$G_Q^{\mathrm{FCC}}$ is non-abelian for both cross-sections.
+\end{proposition}
+\noindent Two certificates hold. One uses the integer conservation of FCC layer windings (Section~\ref{sec:fcc}):
+labelling each floor by the integer layer windings it contributes, both sides of every 2-cell carry the same label
+word position by position (checked for every 2-cell), so the labels define a homomorphism $\psi$ from
+$G_Q^{\mathrm{FCC}}$ to the free group on the labels. Conservation alone would not suffice, since it also yields
+homomorphisms for abelian groups. In addition, the run enumerated, at the empty plug, closed paths of length three
+with eight ($Q=2\times2$) and two ($Q=2\times1$) different label words; distinct positive words of equal length do not
+commute in a free group, so their preimages do not commute. The implication was known before the run; the existence
+of its witnesses was checked in the run. The other certificate is the $H_1$ criterion of Theorem~\ref{thm:nonabelian}
+($3\,317\ne1\,659$ for $Q=2\times2$ and $25\ne13$ for $Q=2\times1$, at $(m,p)=(2,3)$), a second computational
+certificate based on the same complex, not an independent implementation.
+The values $1\,658m+1$ were not predicted by the winding argument. As for BCC, the
+form $(r-1)m+1$ suggests freeness of rank $1\,659$ ($2\times2$) and $13$ ($2\times1$), which is not checked.
+
+\paragraph{Fragmentation at $48$ sites.} The three tubes below have $48$ sites each.
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{2.5pt}%
+\begin{tabular}{lrrr}
+\toprule
+ & BCC $R(6;2\times2)$ & FCC $R^{\mathrm{FCC}}(3;2\times2)$ & FCC $R^{\mathrm{FCC}}(6;2\times1)$\\
+\midrule
+cover index $m$ of the seam class & 2 & 1 & 2\\
+coverings $Z$ & 61\,701 & 61\,728 & 6\,072\\
+components; isolated; largest & 18\,177; 6\,843; 119 & 5\,325; 672; 256 & 171; 24; 256\\
+per sector: components / distinct seam fingerprints & 6\,059 / 6\,041 & 1\,775 / 1\,759 & 57 / 57\\
+per sector: non-trivial / with unshared fingerprint & 3\,778 / 3\,778 & 1\,551 / 1\,519 & 49 / 49\\
+per sector: blocks of two comp.\ (both isolated) & 18 (18) & 16 (0) & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent On FCC with cross-section $2\times2$, components are fewer and larger than on BCC at the same number of sites
+($5\,325$ against $18\,177$; isolated $1.1\%$ against $11.1\%$ of the coverings; largest $256$ against $119$), and the
+remaining fingerprint coincidences are between non-trivial components, the opposite of the BCC pattern: per sector the
+$1\,775$ components yield $1\,759$ fingerprints, with $1\,743$ singleton blocks and $16$ blocks of two components. This
+comparison is not like for like: at $L_x=3$ the seam class is the abelian class ($m=1$); on BCC $R(6;2\times2)$, the
+abelian fingerprints take $3\,029$ distinct values on $6\,059$ components within each $W_x$ sector; the FCC tube with $L_x=6$ ($874\,790\,112$ coverings) was not enumerated.
+For cross-section $2\times1$, within each $W_x$ sector the seam fingerprints of all components are pairwise distinct
+($57$ of $57$ on $R^{\mathrm{FCC}}(6;2\times1)$ and $417$ of $417$ on $R^{\mathrm{FCC}}(9;2\times1)$), so together with $W_x$ they separate
+all components of these two tubes, while abelian and free fingerprints do not. On $R^{\mathrm{FCC}}(3;2\times2)$ the layer-winding
+profile alone takes only $324$ distinct values per sector and adds no separation to the fingerprint.
+\noindent Under octahedral moves alone, every one of the $61\,728$ coverings of $R^{\mathrm{FCC}}(3;2\times2)$ is isolated; with the
+tetrahedron-pair moves of Ref.~\cite{devakul2018} included, $672$ are (a diagnostic of the same run). This is in line with the
+remark of Ref.~\cite[Sec.~III]{pms2007}, which considers only the pair resonance on octahedra, that this move breaks the FCC
+state space into a very large number of largely frozen states.
+
+\subsection{Relation to the literature}\label{sec:fraglit}
+The summaries in this subsection follow the abstracts of the cited works; two readers checked them against the
+abstracts. The construction of the domino complex from Ref.~\cite{saldanha2021} also follows parts of its text, read
+by one reader; the statement on Ref.~\cite{pms2007} follows its Section~III, read by two readers. The precise
+hypotheses of the refinement theorem of Ref.~\cite{freire2017} and the full definition of strong irregularity in
+Ref.~\cite{demarreiros2022} were not checked against the full texts. None of these summaries is a consequence of the
+computations above.
+
+For domino tilings of three-dimensional cylinders $D\times[0,N]$, Ref.~\cite{saldanha2019} defines the domino group of a
+disk $D$ and proves that $D$ is regular (tilings with equal twist are connected by flips once extra vertical space is
+allowed) if and only if this group is isomorphic to $\Z\oplus\Z/(2)$; a rectangle with even area is regular if and only
+if both sides are at least $3$, and for non-regular disks the group is shown to be non-abelian with exponential growth.
+The domino group is the fundamental group of a 2-complex whose vertices are plugs, whose edges are floors, and in which
+flips give bigons and squares \cite{saldanha2021}; the tube complex $K$ above follows this construction. For regular
+disks the largest flip component is a fraction $\Theta(N^{-1/2})$ of all tilings, and for strongly irregular disks (an
+index-two subgroup of the domino group surjects onto a free group of rank two) it is exponentially small in $N$
+\cite{demarreiros2022}. For general regions, flips alone connect two tilings if and only if they have the same flux and
+twist, up to refinement \cite{freire2017}.
+The analogy has limits. Trimers are not dominoes, the BCC triangle graph is not bipartite, and no integer twist is known
+here; the tubes have fixed length without extra vertical space, so paths are directed and equal class is only a necessary
+condition for equal component. None of the domino theorems is transferred; the similarity is phenomenological. In
+particular, the tube data alone do not distinguish a non-abelian group mechanism from jamming at fixed length.
+In the physics literature, the splitting of a state space under constrained local dynamics into exponentially many
+disconnected subsectors is known as shattering or fragmentation of Hilbert space \cite{khemani2020}. The flip-graph
+components studied here are a classical, combinatorial counterpart; no quantum dynamics is considered.
+
+\paragraph{Novelty (to be checked before any submission).} Fragmentation of local moves in thin three-dimensional
+cylinders, and its description by a non-abelian group, is known for domino tilings \cite{saldanha2019,demarreiros2022}.
+Three-dimensional coverings by triangular plaquettes have been studied on the FCC lattice \cite{pms2007,devakul2018}.
+In our search (as of 4 November 2026, with keyword searches restricted to the preceding 24 months, plus the works cited
+here) we did not find a treatment of triangle-trimer coverings of BCC tubes, of their pair-move component counts, or of
+the comparison between BCC and FCC tubes; an unsuccessful search is not a proof of novelty.
+\todo{zu pr\"ufen: Neuheitsabgrenzung vor jeder Einreichung erneut recherchieren}
+
+\subsection{Scope and open questions}
+\begin{itemize}
+\item Apart from the frozen coverings on $\Lambda_6,\Lambda_9$ and the move-set comparison on the $2\times3\times2$ torus, only
+  thin tubes: cross-section $2\times2$ at $L_x=3,6,9$ and $3\times2$ at $L_x=3,4$ (BCC); $2\times2$ at $L_x=3$ and $2\times1$ at
+  $L_x=6,9$ (FCC). The tube group is computed for the BCC cross-sections $2\times2$ and $3\times2$ and the FCC cross-sections
+  $2\times2$ and $2\times1$. Nothing is transferred to the tori $\Lambda_L$ or to the
+  infinite lattice; open boundaries may themselves cause rigidity. No statement is a volume-limit or spectral result.
+\item Only pair moves. Larger moves (three triangles, loops or worms) may join components; a pair-move sampler is not
+  sector-ergodic on $L=6,9$.
+\item \textbf{Open:} the trend with the thickness of the cross-section beyond the single step from $2\times2$ to $3\times2$
+  (for $3\times3$ the computation exceeded its memory limit; the transfer-matrix values of Appendix~\ref{app:tubes} do not bear on this trend);
+  whether $G_Q$ is free (Tietze reduction of the stored presentation); the volume limit, including whether $\Lambda_6$ has
+  non-trivial components sharing a sector; whether the components of a fingerprint block have equal classes in homology or in
+  $G_Q$; the exponential hypothesis above; separation by covers with $m\ge2$ for FCC $2\times2$.
+\end{itemize}
