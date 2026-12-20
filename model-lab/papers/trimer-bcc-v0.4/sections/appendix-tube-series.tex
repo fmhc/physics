@@ -1,0 +1,222 @@
+\section{Costs of inserted vacancies in thin tubes}\label{app:tubes}
+
+\noindent\emph{Status (draft note).} Preliminary; exploratory model computations. This appendix reports transfer-matrix
+computations in the tubes $R(L_x;a\times b)$ of Definition~\ref{def:tube}, with a few vacancies inserted by hand. It leaves
+the subject of the main text (linear conservation laws and connectivity under pair moves) and is kept separate for that
+reason. The vacancy-cost results refer to infinite temperature, i.e.\ to the count of coverings with equal weights, and
+to the limit of an infinitely long tube; the tubes have finite cross-section and are quasi-one-dimensional. The vacancies are
+fixed: they are neither created nor removed, and they do not move. All coverings are counted; pair-move connectivity
+(Section~\ref{sec:frag}) plays no role here. The results in the table and in Proposition~\ref{prop:tubeslope} come from three further computations, (v)--(vii), all run on a
+CPU without a GPU, each checked against its run records by one independent reader; some gaps in the documentation of
+their acceptance steps remain open. The control tubes check the implementation and are not independent evidence. The runs
+rest on unverified assumptions about their execution environment (no transient changes of signal handlers or
+dispositions between check points, no hidden persistent interference from interpreter start-up code, documented kernel
+signal semantics, the assumed unchanged C-library signal handler and exclusive use of its valid internal protocol
+throughout the process, and correct handling and retry of interrupted calls throughout the interpreter and the numerical
+libraries, including the sparse eigensolver used for $3\times3$); the results of (v)--(vii) are stated under these assumptions.
+
+\smallskip\noindent The $3\times3$ values below come from a separate, lighter transfer-matrix computation of vacancy costs
+that involves no pair moves. It does not complete the $3\times3$ computation of Section~\ref{sec:frag}, which exceeded its
+memory limit, and it does not address the questions left open there (thickness trend of the fragmentation, separation of
+components, tube group).
+
+\subsection{Definitions}
+
+\begin{definition}[Inserted vacancies and their vacancy weight]\label{def:vacweight}
+Let $V$ be a finite set of sites of a tube; a covering of the tube with vacancies $V$ is a partition of the remaining
+sites into allowed triangles. Write $h_v=1$ for $v\in V$ and $h_v=0$ otherwise, and call $\rho_v:=-h_v$, read modulo~$3$,
+the \emph{vacancy weight} of the site $v$; sites of both sublattices are treated alike. The two vacancy groups used below
+are a single vacancy ($\rho=-1$) and a nearest-neighbour (NN) vacancy pair ($\rho=-2\equiv1$).
+\end{definition}
+\noindent The vacancy weight is only a counting label for the mod-$3$ identities below; no dynamics is attached to it. For a
+covering of a finite tube $R(L_x;a\times b)$ with vacancies $V$, let $t_A$ and $t_B$ be the numbers of triangles with two
+$A$ sites and with two $B$ sites. Then $2t_A+t_B=N_A-h_A$ and $t_A+2t_B=N_B-h_B$, with $N_A,N_B$ the numbers of sites and
+$h_A,h_B$ the numbers of vacancies per sublattice. Hence $(N_A-h_A)+(N_B-h_B)\equiv0\pmod3$ is necessary for such a
+covering; it is not sufficient. The infinite tube has no finite site numbers, so this global balance refers to finite
+tubes; the slice-wise balance below does not need it.
+
+\paragraph{Plug classes.} Let $S_i$ be the $i$-th slice of $R(L_x;a\times b)$ ($2ab$ sites), and let floors and plugs be
+defined as in Section~\ref{sec:frag}, now with the vacancies $V_i=V\cap S_i$ removed from $S_i$. Since the floor $f_i$
+covers $S_i\setminus(\pi_{i-1}\cup V_i)$ together with $\pi_i$, and $3$ divides the number of covered sites,
+\[
+|\pi_i|\equiv|\pi_{i-1}|+|V_i|-2ab\equiv|\pi_{i-1}|-2ab-\textstyle\sum_{v\in V_i}\rho_v\pmod3 .
+\]
+Call $c(\pi)=|\pi|\bmod3$ the \emph{class} of a plug. For $Q=2\times2$ and $V=\emptyset$ this is the grading
+$|\pi_i|\equiv|\pi_{i-1}|+1$ of Section~\ref{sec:frag}. If $3\nmid ab$, every vacancy-free slice shifts the class by
+$-2ab\not\equiv0$. If $3\mid ab$, vacancy-free slices preserve the class, so the transfer matrix $T$ of the plug graph is
+block-diagonal with respect to the class, and a slice carrying vacancies shifts the class by $-\sum_{v\in V_i}\rho_v$:
+by $+1$ for a single vacancy and by $+2$ for an NN vacancy pair. This counting does not depend on the shape of the
+cross-section: the shift depends on $ab$ modulo $3$, and class conservation only on whether $3$ divides $ab$.
+
+\begin{definition}[Vacancy families and cost function]\label{def:tubecost}
+In slice coordinates $(j,k)$ let $P=\{A(\cdot,0,0),B(\cdot,0,0)\}$ (an NN pair) and
+$X_A=A(\cdot,\lfloor a/2\rfloor,\lfloor b/2\rfloor)$, $X_B=B(\cdot,\lfloor a/2\rfloor,\lfloor b/2\rfloor)$. For every
+integer $r\ge1$ the three \emph{families} place $P$ in slice $0$ and $X_A$ in slice $r$ ($\mathrm{PE}_A$), $P$ in slice
+$0$ and $X_B$ in slice $r$ ($\mathrm{PE}_B$), and $X_A$ in slice $0$ and $P$ in slice $r$ ($\mathrm{EP}_A$). In each case
+three vacancies are inserted, and a single vacancy is placed at distance $r$ from an NN vacancy pair. Let $T$ be the
+vacancy-free transfer matrix of the plug graph, $\lambda$ its largest Perron root, attained on the dominant strongly
+connected component(s) (SCCs) of its core, and $u,v$ the left and right Perron vectors of the dominant SCC(s), extended to
+all plugs by $T$. Let $T(V_i,V_{i+1})$ be the transfer matrix between consecutive slices carrying the vacancies $V_i$,
+$V_{i+1}$, so that $T(\emptyset,\emptyset)=T$. If $V$ occupies the slices $i_0,\dots,i_1$, the \emph{cost} of $V$ is
+\[
+F(V)=-\ln\frac{u^{\mathsf T}\,\prod_{i=i_0-1}^{i_1}T(V_i,V_{i+1})\,v}{\lambda^{n}\,u^{\mathsf T}v},\qquad n=i_1-i_0+2,
+\]
+the product running over the $n$ transitions from slice $i_0-1$ to slice $i_1+1$. $F(r)$ denotes the cost of a family at
+distance $r$. $F$ is dimensionless: it is the entropy loss $-\Delta S/k_B$ caused by inserting $V$ into the infinite tube,
+the entropy being $k_B$ times the logarithm of the number of coverings.
+\end{definition}
+\noindent In computations (v)--(vii) $r=1,\dots,150$. For the three families, the normalized covering count was positive at every
+computed distance.
+
+For $3\mid ab$ suppose that a single class $c^*$, the \emph{vacuum class}, carries the dominant SCC; then $\lambda$ is the
+Perron root of the class-$c^*$ block. The vacancies in slice $0$ move the plug class away from $c^*$ until the second group
+restores it at slice $r$; in between, $\mathrm{PE}$ runs in class $c^*+2$ and $\mathrm{EP}$ in class $c^*+1$. Writing
+$\lambda_c$ for the Perron root of the class-$c$ block, the expected slope per slice is therefore
+\[
+\sigma_{\mathrm{PE}}=\ln\lambda_{c^*}-\ln\lambda_{c^*+2},\qquad
+\sigma_{\mathrm{EP}}=\ln\lambda_{c^*}-\ln\lambda_{c^*+1}.
+\]
+For $3\nmid ab$ the classes are not conserved, and no vacuum class is defined.
+
+\paragraph{Conditional Perron conclusion.} For $3\mid ab$, $F(r)=\sigma r+O(1)$ as $r\to\infty$ follows from the spectral
+decomposition under three conditions: (a) the core of the plug graph (its SCCs that contain a cycle) consists of exactly
+one SCC per class, each of period~$1$ (checked by graph algorithms); (b) positive, finite endpoint overlaps, i.e.\ the
+left vacancy group couples the vacuum block to the inner block and the right group couples it back; (c) a numerically
+correct spectrum. The linearity is not inferred from the computed curves, which serve only as a consistency check over
+$r\le150$.
+
+\paragraph{Windows and residual bounds.} Let $\beta=3\sigma$ if $3\mid ab$ and $\beta=0$ otherwise, and
+$d(r)=F(r)-F(r-3)-\beta$. For a residue class $k=r\bmod3$ let $R_k$ be the largest $r\le150$ with $r\equiv k$, let
+$s_k=[F(R_k)-F(R_k-30)]/30$ be the window slope, and let $e_{\mathrm{pre},k}$ and $e_{\mathrm{end},k}$ be the maxima of
+$|d(r)|$ over the ten values $r\equiv k$ in $(R_k-60,R_k-30]$ and in $(R_k-30,R_k]$. For $3\mid ab$ the identity
+$30(s_k-\sigma)=\sum_{j=0}^{9}d(R_k-3j)$ gives $|s_k-\sigma|\le e_{\mathrm{end},k}/3$. These bounds hold against the
+\emph{computed} value of $\sigma$; they are not error bounds against the exact Perron value. No rigorous overall error
+bound is available: for $3\times1$, $3\times2$ and $6\times1$ the eigenvalue and rounding errors of the dense eigenvalue
+computation are not estimated, and for $3\times3$ only a crude rounding size is available (see below).
+
+\paragraph{No slope.} For $3\nmid ab$, $T$ shifts the class in every slice. In each of the five computed tubes of this kind
+the core consists of a single SCC, of period~$3$. Then, for each residue class $k$, $F(r)$ tends to a finite limit
+$F_{\infty,k}=-\ln A_k$ along $r\equiv k$, where the coefficient $A_k$ is computed from the Perron projector and is
+required to be finite and positive. ``No slope'' means: for every family and residue class, $A_k>0$, $|s_k|<10^{-8}$,
+each window has ten finite differences, $e_{\mathrm{end},k}\le10^{-7}$,
+$e_{\mathrm{end},k}\le\max(0.5\,e_{\mathrm{pre},k},10^{-12})$, and $|F(R_k)-F_{\infty,k}|\le10^{-7}$. These thresholds are
+set, not derived. ``No slope'' does not mean that $F$ is flat at every $r$, and nothing is claimed about the sign of
+$F_{\infty,k}$.
+
+\subsection{Results}
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrcllll}
+\toprule
+$a\times b$ & $2ab$ & $3\mid ab$ & core of the plug graph & $\lambda_{c^*}$ & $\lambda_{c^*+1}=\lambda_{c^*+2}$ & slope per slice\\
+\midrule
+$2\times1$ & 4  & no  & one SCC, period 3 & -- & -- & none ($|s_k|<10^{-14}$)\\
+$2\times2$ & 8  & no  & one SCC, period 3 & -- & -- & none ($|s_k|\le6\cdot10^{-16}$)\\
+$4\times1$ & 8  & no  & one SCC, period 3 & -- & -- & none ($|s_k|<10^{-14}$)\\
+$5\times1$ & 10 & no  & one SCC, period 3 & -- & -- & none ($|s_k|<10^{-14}$)\\
+$4\times2$ & 16 & no  & one SCC, period 3 & -- & -- & none ($|s_k|\le3\cdot10^{-16}$)\\
+\midrule
+$3\times1$ & 6  & yes & three SCCs, period 1 & 2.57238   & 2.50204   & $\sigma=0.0277247071$\\
+$3\times2$ & 12 & yes & three SCCs, period 1 & 23.82529  & 23.66451  & $\sigma=0.006770952340$\\
+$6\times1$ & 12 & yes & three SCCs, period 1 & 13.28403  & 13.27642  & $\sigma=0.000572512433$\\
+$3\times3$ & 18 & yes & three SCCs, period 1 & 334.70670 & 334.51716 & $\sigma=0.00056645410965$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent In the four tubes with $3\mid ab$ the dominant class is unique ($c^*=0$). The two other Perron roots agree; their
+equality follows from an inversion of the tube, and the computed values agree up to rounding. The values of
+$\sigma_{\mathrm{PE}}$ and $\sigma_{\mathrm{EP}}$ agree to the precision given, so the table gives one value. The computed
+window slopes of the three families agree with one another to the displayed precision, although their cost curves differ
+(for $3\times2$, $F_{\mathrm{PE}_A}(150)=4.32862$ and $F_{\mathrm{PE}_B}(150)=3.42183$); their differences from the
+spectral slopes are described by the residual bounds. The residual bounds against the computed $\sigma$
+are about $2.66\cdot10^{-15}$ ($\mathrm{PE}_A$, $\mathrm{PE}_B$) and $1.92\cdot10^{-15}$ ($\mathrm{EP}_A$) for $3\times2$,
+and at most $5.93\cdot10^{-16}$ for $3\times3$.
+For $3\times3$ the three class blocks have $14\,477$, $14\,475$ and $14\,462$ core plugs. Their Perron roots were obtained
+by power iteration with Collatz--Wielandt brackets and cross-checked with an Arnoldi solver. For $\sigma(3\times3)$ the
+brackets have widths of approximately $9.8\cdot10^{-15}$ ($\mathrm{PE}$) and $1.5\cdot10^{-14}$ ($\mathrm{EP}$); they enclose the value only
+up to rounding and are not interval arithmetic. A crude estimate of the relative rounding error of the row sums, from the
+largest number of terms per row ($5\,631$), is $6.2\cdot10^{-13}$; this does not provide a rigorous error bound for $\sigma$
+or certify the displayed brackets. The same route reproduces the
+dense-matrix values for $3\times1$, $3\times2$ and $6\times1$ to $|\Delta\sigma|\le2.7\cdot10^{-15}$.
+
+\noindent For $3\times2$, the class-resolved traces $\operatorname{tr}_cT^4=291\,252$, $284\,682$, $284\,682$ ($c=0,1,2$)
+equal the sizes of the sectors $W_x=0,1,2$ of $R(4;3\times2)$ in Section~\ref{sec:frag}. These values had been fixed in
+advance as control targets of the computation, so the agreement is a consistency check, not an independent finding; an
+identification of plug classes with $W_x$ sectors is not claimed.
+
+\begin{proposition}[computer-assisted; nine cross-sections, three families]\label{prop:tubeslope}
+For each of the families $\mathrm{PE}_A$, $\mathrm{PE}_B$ and $\mathrm{EP}_A$ of Definition~\ref{def:tubecost}, and among the
+nine cross-sections $2\times1$, $2\times2$, $4\times1$, $5\times1$, $4\times2$, $3\times1$, $3\times2$, $6\times1$ and
+$3\times3$, the asymptotic slope of $F(r)$ is positive exactly in the four cases with $3\mid ab$, under conditions
+(a)--(c); in the other five it vanishes under the period-$3$ condition and with the positive coefficients $A_k$ stated
+above. All of this holds under the assumptions on the execution environment stated at the beginning of this appendix.
+\end{proposition}
+\noindent This is a compilation of nine computed cases after the fact, not a rule and not a hypothesis fixed in advance.
+It is not known whether every tube with $3\nmid ab$ has a single dominant SCC of period $3$, on which the absence of a
+slope rests here. For $3\mid ab$, class conservation splits $T$ into class blocks but does not force
+$\lambda_{c^*}>\lambda_{c^*+1}$: no known symmetry relates the vacuum root to the other two. In both directions the
+equivalence with $3\mid ab$ is therefore an observation on these nine cases only.
+
+\begin{remark}[observation: decrease with depth]\label{rem:tubedepth}
+Along $3\times1$, $3\times2$, $3\times3$ the slope falls from $0.0277247071$ to $0.006770952340$ to $0.00056645410965$,
+i.e.\ by the relative factors $4.095$ and $11.95$. In these two observed steps the second relative factor is the larger
+one; the absolute decrease is smaller in the second step. The step $3\times1\to3\times2$ also changes the combinatorial dimension: like
+$6\times1$, the tube $3\times1$ has no triangles along $z$ and is combinatorially a two-dimensional strip. These are
+three points; $\sigma$ is measured per slice, and the slices have $6$, $12$ and $18$ sites. No law in $b$, no trend
+beyond $3\times3$ and no limit for thicker tubes is inferred, and nothing follows for the lattice without boundaries.
+A value for $3\times4$ from a later computation is given among the open questions below.
+\end{remark}
+
+\paragraph{Provenance of the values.} The values for $3\times1$ and $3\times2$ and for the control tubes $2\times2$ and
+$2\times1$ were known from earlier computations. For $6\times1$ a prediction was fixed before a trial run; the trial run
+displayed the Perron roots of $6\times1$, so the subsequent main computation was not blind. For $3\times3$ the Perron roots
+and costs were withheld until the main computation, while its plug-graph structure and the control values were not. Of
+the four positive slopes in the table, only that of $3\times3$ was therefore unseen before its main computation. The main predictions
+fixed in advance, $\sigma(6\times1)/\sigma(3\times2)\ge2$ and $\sigma(3\times3)/\sigma(3\times2)\in[0.15,0.70]$, were both
+missed (computed: $0.0846$ and $0.0837$), and so was the further prediction
+$\sigma(6\times1)/\sigma(3\times1)\in[0.49,0.70]$ (computed: $0.0206$). The three displayed ratios fall outside their respective prediction ranges.
+
+\noindent At equal slice size ($12$ sites), $\sigma(3\times2)/\sigma(6\times1)=11.83$. The tube $6\times1$ has no triangles
+along $z$ and is combinatorially a two-dimensional strip, so this comparison does not separate the shape of the
+cross-section from its dimension. Along the strips $3\times1\to6\times1$ the slope falls by the factor $48.43$.
+
+\begin{remark}[formal winding response]\label{rem:tubewinding}
+On the tori $\Lambda_6,\Lambda_9$, a \emph{formal hop} replaces an allowed triangle $\{v',x,y\}$ by $\{v,x,y\}$; it carries no
+covering and does not check occupancy. For a closed sequence $\gamma$ of formal hops of one vacancy, winding $n_a(\gamma)$
+times along axis $a$, the total increment $\delta_\gamma$ is annihilated by the site functions and by $\one$, and
+$q_a(\gamma):=\langle w_a,\delta_\gamma\rangle\equiv-n_a(\gamma)\pmod3$; for a group of vacancies winding together,
+$q\equiv\bigl(\sum_v\rho_v\bigr)n$. By Corollary~\ref{cor:kerUW}, $\delta_\gamma$ lies in the $\GF$ row space of the pair
+relations if and only if $q(\gamma)\equiv0$. A machine check of all formal hops and of random formal loops on $L=6,9$ found
+no deviation from this identity; it checks the identity, not the cited corollary. The three components of $q$ refer to the
+spatial axes. No motion of vacancies in actual coverings is claimed, and no vacancy arrangement on a torus was built.
+\end{remark}
+
+\subsection{Open questions}
+\begin{itemize}
+\item Whether $3\mid ab$ is necessary or sufficient for a positive slope in further cross-sections. For rectangular
+  cross-sections with both transverse sizes greater than one, a same-area comparison of shapes not related by exchanging
+  the axes starts at $ab=12$ ($6\times2$ against $4\times3$). At that size there are $2^{24}$ possible plug masks per
+  slice; this was estimated to be beyond the implementation used here.
+\item How $\sigma$ behaves for $3\times b$ beyond the computed cross-sections. A later computation (viii) gives, for
+  $3\times4$ ($24$ sites per slice), $\ln\sigma=-10.3434$, i.e.\ $\sigma\approx3.22\cdot10^{-5}$ per slice, with
+  $\sigma_{\mathrm{PE}}=\sigma_{\mathrm{EP}}$. Its transfer-operator, power-iteration, vector and overlap calculations ran
+  matrix-free in double precision on a GPU; random starts and the small Hessenberg and Ritz calculations used the CPU. In
+  the same run the values of $\ln\lambda_c$ and $\sigma$ for $3\times1$, $3\times2$, $6\times1$ and $3\times3$ were
+  reproduced with absolute differences of at most $8\cdot10^{-15}$; this was a non-blind implementation check, not an
+  accuracy certificate. For $3\times4$ the Perron conditions were checked only spectrally (the core SCC structure,
+  algebraic simplicity and Jordan structure were not established, and the Ritz diagnostics have no completeness or error
+  guarantee), so the reading of $\sigma$ as the asymptotic slope of the cost is conditional on unchecked assumptions, and
+  $3\times4$ is not part of Proposition~\ref{prop:tubeslope}. Under these assumptions, $\sigma$ is the asymptotic slope per
+  slice of the dimensionless entropy loss, not an energy. Along $b=1,2,3,4$ the step sizes are
+  $|\Delta\ln\sigma|=1.41$, $2.48$, $2.87$. A range $\ln\sigma\in[-11.5,-10.5]$ predicted before the computation was
+  missed. No functional form in $b$ is proposed. Whether $\sigma$ approaches a positive limit along $3\times b$ remains
+  open, and so does $\sigma$ in the bulk, including whether such a quantity can be defined with a specified limiting
+  procedure and normalization.
+\item Whether the numerical closeness of $\sigma(3\times3)$ and $\sigma(6\times1)$ has any reason; it has not been examined.
+\item The relation between plug classes and $W_x$ sectors for $3\mid ab$ beyond the coincidence of counts at $L_x=4$
+  noted above. For the cross-section $2\times2$, Section~\ref{sec:frag} identifies $W_x$ with the size of the seam plug
+  modulo~$3$; that statement concerns the tubes $R(6;2\times2)$ and $R(9;2\times2)$ only.
+\item Costs restricted to a single pair-move component or sector, and vacancy arrangements on the tori $\Lambda_L$.
+\end{itemize}

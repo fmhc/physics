@@ -23,7 +23,7 @@ for row in D:
     S.append({c:p for c,p in r.items() if p})
 print('Zeilen',len(S),'Spalten',sorted({c for r in S for c in r}))
 print('Terme je Zeile',sorted({sum(len(p) for p in r.values()) for r in S}))
-rows=[dict(r) for r in S]; piv=[]; cols=set(range(24))
+rows=[dict(r) for r in S]; piv=[]; cols=set(range(24)); ids=list(range(len(S))); plog=[]   # ids, plog: Pivotprotokoll (20.12.2026)
 while True:
     best=None
     for i,r in enumerate(rows):
@@ -32,10 +32,10 @@ while True:
                 w=len(r)
                 if best is None or w<best[0]: best=(w,i,c)
     if best is None: break
-    _,i,c=best; pr=rows.pop(i); (m,e),=pr[c].items(); piv.append(c); cols.discard(c)
+    _,i,c=best; plog.append([ids.pop(i),c]); pr=rows.pop(i); (m,e),=pr[c].items(); piv.append(c); cols.discard(c)
     inv={(-m[0],-m[1],-m[2]):e}
-    new=[]
-    for r in rows:
+    new=[]; nid=[]
+    for r,rid in zip(rows,ids):
         if c in r:
             f=pmul(r[c],inv)
             r2=dict(r); del r2[c]
@@ -45,8 +45,8 @@ while True:
                 if q: r2[c2]=q
                 elif c2 in r2: del r2[c2]
             r=r2
-        if r: new.append(r)
-    rows=new
+        if r: new.append(r); nid.append(rid)
+    rows=new; ids=nid
 print('Pivots',len(piv),'Restspalten',sorted(cols),'Restzeilen',len(rows))
 # normieren: Monomverschiebung, Vorzeichen; Duplikate entfernen
 def norm(r):
@@ -64,3 +64,5 @@ for u in U[:12]:
     print({c:show(p) for c,p in u})
 print('max Terme pro Eintrag',max(len(p) for u in U for c,p in u),'max Koeff',max(abs(v) for u in U for c,p in u for k,v in p))
 pickle.dump((sorted(cols),U),open(sys.argv[2],'wb'))
+if len(sys.argv)>3:   # Pivotprotokoll [urspruengliche Zeile, Spalte] und P als JSON, fuer kette.py
+    json.dump({'pivots':plog,'spalten':sorted(cols),'P':[[[c,[[list(k),v] for k,v in p]] for c,p in u] for u in U]},open(sys.argv[3],'w'))

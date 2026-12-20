@@ -1,6 +1,6 @@
 # Netz-, Feld- und Kontaktmodelle
 
-Stand: 21. Oktober 2026; Nachträge vom 29. und 31. Oktober 2026; Abschnitt „Stand November 2026“ vom 13. November 2026, Nachtrag vom 15. November 2026, Nachtrag vom 10. Dezember 2026, Nachtrag vom 11. Dezember 2026 (mit einer Berichtigung).
+Stand: 21. Oktober 2026; Nachträge vom 29. und 31. Oktober 2026; Abschnitt „Stand November 2026“ vom 13. November 2026, Nachtrag vom 15. November 2026, Nachtrag vom 10. Dezember 2026, Nachtrag vom 11. Dezember 2026 (mit einer Berichtigung), Nachtrag vom 20. Dezember 2026.
 
 Der folgende Einstieg beschreibt den Arbeitsstand vom 21. Oktober. Seit dem 31. Oktober liegt der Schwerpunkt auf dem
 Ziel, aus Punktregeln eine lokale nichtabelsche Eichdynamik und daran Confinement mit thermischer Gegenprobe zu begründen;
@@ -295,3 +295,27 @@ Exakte Computeralgebra an einem synthetischen Gittermodell: keine Messdaten, nic
   cubic lattice: local pair moves and their linear conservation laws“, 31 Seiten) liegt jetzt in
   [model-lab/papers/trimer-bcc-v0.3](model-lab/papers/trimer-bcc-v0.3/README.md). Es ist ein Arbeitsentwurf mit offenen
   Randnotizen, nicht eingereicht und nicht begutachtet.
+
+### Nachtrag 20. Dezember 2026
+
+Exakte Computeralgebra an einem synthetischen Gittermodell: keine Messdaten, nicht begutachtet, KI-erstellt.
+
+- **Arbeitsentwurf 0.4 des Trimer-Papers** (33 Seiten):
+  [model-lab/papers/trimer-bcc-v0.4](model-lab/papers/trimer-bcc-v0.4/README.md). Version 0.3 bleibt unverändert liegen.
+- **Neu bewiesen.** Die drei Windungen sind bei den Zwei-Trimer-Umlagerungen modulo 3 für jede Kantenlänge L ≥ 4 erhalten
+  (bisher bewiesen ab 6, für 4 und 5 nur gerechnet). Damit sind die Erhaltungsgrößen modulo 3 für jedes L ≥ 4 genau die
+  Platzfunktionen, die Konstante und die drei Windungen. Die Windungen sind außerdem genau die Dualbasis der drei
+  Torsionsklassen (je eine pro Richtung) der ganzzahligen Relationen.
+- **Wer was geprüft hat.** Zwei andere KI-Modelle (Codex; ein Modell über das Antigravity-Kommandozeilenwerkzeug) haben den Beweis in drei Runden
+  gelesen und von Hand nachvollzogen; sie konnten keinen Code ausführen. Gefunden und behoben: ein Prüfskript, das den
+  Nenner 27 aus der zu prüfenden Datei übernahm statt ihn festzulegen, ein falscher Querverweis und mehrere nicht
+  ausgeschriebene Schritte. Den Beweis für L = 4 und 5 haben beide unabhängig voneinander vorgeschlagen. Nach der dritten
+  Runde blieb eine Bezeichnungskorrektur, die eingearbeitet ist; diese letzte Fassung hat danach niemand mehr gelesen.
+- **Zweitrechnung.** Eine getrennte Rolle mit eigenem Code und ohne Zielzahlen hat Katalog, Symbol, Ränge, Smith-Formen
+  und Windungen für kleine Kästen nachgerechnet; alle Zahlen stimmen überein. Einschränkung: gleiches Modell wie der
+  Autor, und die Definitionstexte enthielten einzelne Ergebniszahlen.
+- **Zertifikat.** Die beiden Rechnereingaben des Beweises sind jetzt als ausgeschriebene Identitäten abgelegt, und ein
+  Skript ohne Bibliotheken prüft die ganze Kette von der Gitterdefinition bis zu den Beweiseingaben:
+  [reproducibility/trimer-smith-20261210](reproducibility/trimer-smith-20261210/README.md).
+- **Grenzen.** Weiter keine Begutachtung von außen. Alle Rechnungen teilen dieselben Definitionen von Dreieck und
+  Sechsermotiv. Nur Kinematik; keine Aussage über die Phase eines Quantenmodells.
